@@ -1,0 +1,56 @@
+# VibeMedic — Pinned Model Configuration & Safe Rate Limits
+# All model names are explicitly pinned here to avoid silent drift.
+
+project:
+  name: vibemedic
+  database_path: vibemedic.db
+
+providers:
+  gemini:
+    env_key: GEMINI_API_KEY
+    models:
+      router:
+        name: gemini-3.5-flash-lite
+        rpm_limit: 15
+        rpd_limit: 500
+        purpose: "Routing, extraction, lightweight worker tasks"
+      worker:
+        name: gemini-3.5-flash-lite
+        rpm_limit: 15
+        rpd_limit: 500
+        purpose: "Primary code/security/UI audit worker"
+      evaluator:
+        name: gemini-3.1-flash-lite
+        rpm_limit: 15
+        rpd_limit: 500
+        purpose: "Rubric evaluation, verification, secondary checks"
+      orchestrator:
+        name: gemini-4-helium
+        rpm_limit: 5
+        rpd_limit: 20
+        purpose: "High-stakes planning & orchestration (use sparingly)"
+      multimodal:
+        name: gemini-3-flash-preview
+        rpm_limit: 5
+        rpd_limit: 20
+        purpose: "UI screenshot / multimodal inspection (use sparingly)"
+
+  tokenharbor:
+    env_key: TOKENHARBOR_API_KEY
+    base_url: https://tokenharbor.ai/v1
+    models:
+      fallback_primary:
+        name: deepseek-v4.1-flash:free
+        rpm_limit: 10
+        rpd_limit: 100
+        purpose: "Primary fallback via raw httpx when Gemini is unavailable"
+      fallback_secondary:
+        name: mimo-v2.6-flash:free
+        rpm_limit: 10
+        rpd_limit: 100
+        purpose: "Secondary fallback via raw httpx"
+
+runtime:
+  request_timeout_seconds: 30
+  max_retries: 2
+  automatic_function_calling: false
