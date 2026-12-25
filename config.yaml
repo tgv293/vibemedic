@@ -34,6 +34,10 @@ providers:
         rpm_limit: 5
         rpd_limit: 20
         purpose: "UI screenshot / multimodal inspection (use sparingly)"
+    embedding:
+      model: "gemini-embedding-001"
+      dim: 3072
+      purpose: "Portable RAG embeddings (used in later modules)"
 
   tokenharbor:
     env_key: TOKENHARBOR_API_KEY

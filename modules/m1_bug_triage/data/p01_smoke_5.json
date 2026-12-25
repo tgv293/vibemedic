@@ -1,0 +1,27 @@
+[
+  {
+    "id": "smoke_01",
+    "category": "P0_billing_missing_repro",
+    "text": "Mình vừa bấm thanh toán bằng thẻ Visa thì app bị treo màn hình trắng, tiền đã bị trừ rồi mà đơn vẫn hiện chưa thanh toán!"
+  },
+  {
+    "id": "smoke_02",
+    "category": "P1_auth_with_repro_steps",
+    "text": "Mình không đăng nhập được bằng email công ty. Các bước mình làm: 1. Mở trang đăng nhập. 2. Nhập đúng email và mật khẩu. 3. Bấm nút Đăng nhập. 4. Hệ thống quay vòng liên tục rồi báo lỗi 500 không vào được tài khoản."
+  },
+  {
+    "id": "smoke_03",
+    "category": "P2_ui_rambling",
+    "text": "Chào team, hôm nay mình ngồi uống cà phê mở app trên màn hình laptop hơi nhỏ một chút thì tự nhiên để ý thấy cái nút Lưu ở góc dưới bên phải hơi bị lệch sang trái khoảng vài pixel và chữ trên nút hơi sát viền. Vẫn bấm lưu bình thường thôi không ảnh hưởng gì tới dữ liệu, nhưng nhìn hơi khó chịu mắt nên báo team rảnh thì chỉnh lại cho đẹp nhé."
+  },
+  {
+    "id": "smoke_04",
+    "category": "insufficient_evidence_ambiguous",
+    "text": "Alo bên mình xem giúp mình với, sao nay thấy kỳ kỳ lắm."
+  },
+  {
+    "id": "smoke_05",
+    "category": "noisy_long_with_real_bug",
+    "text": "Hôm qua mình mới nâng cấp lên gói Pro cho nhóm 5 người, nói chung cả team dùng khá hài lòng vì tốc độ tải báo cáo nhanh hơn hẳn tháng trước. À tiện thể hỏi luôn tháng sau có khuyến mãi gia hạn năm không ạ? Nhưng vấn đề chính mình gửi ticket này là từ sáng nay cả 3 thành viên đều không nhận được mã OTP gửi về email khi đăng nhập lại sau khi đổi mật khẩu. Mình đã kiểm tra thư mục Spam nhưng không thấy gì, thử gửi lại mã OTP 3 lần liên tiếp cũng vẫn không có email nào tới."
+  }
+]

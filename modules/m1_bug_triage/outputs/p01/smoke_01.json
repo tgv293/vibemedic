@@ -1,0 +1,29 @@
+{
+  "smoke_id": "smoke_01",
+  "category": "P0_billing_missing_repro",
+  "api_status_code": 201,
+  "db_ticket_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "retries": 0,
+  "stop_reason": "FinishReason.STOP",
+  "latency_ms": 1611,
+  "template_id": "triage_v1_zeroshot",
+  "template_version": "1.0.0",
+  "prompt_sha256": "95fd7434bdb4f19cb9f2716e8f09307dce9c81523ec0394b1b0d73dd5a8e53a3",
+  "ticket": {
+    "id": 1,
+    "raw_ticket": "Mình vừa bấm thanh toán bằng thẻ Visa thì app bị treo màn hình trắng, tiền đã bị trừ rồi mà đơn vẫn hiện chưa thanh toán!",
+    "title": "Trèo màn hình trắng khi thanh toán Visa, trừ tiền nhưng đơn chưa thanh toán",
+    "priority": "P0",
+    "team": "billing",
+    "evidence_quote": "Mình vừa bấm thanh toán bằng thẻ Visa thì app bị treo màn hình trắng, tiền đã bị trừ rồi mà đơn vẫn hiện chưa thanh toán!",
+    "extraction_status": "extracted",
+    "template_id": "triage_v1_zeroshot",
+    "template_version": "1.0.0",
+    "prompt_sha256": "95fd7434bdb4f19cb9f2716e8f09307dce9c81523ec0394b1b0d73dd5a8e53a3",
+    "created_at": "2026-12-25T03:32:13.976Z",
+    "repro_steps": [
+      "Bấm thanh toán bằng thẻ Visa"
+    ]
+  }
+}

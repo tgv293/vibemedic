@@ -1,0 +1,18 @@
+[
+  {
+    "phase_id": "phase1_baseline_v2_unsanitized",
+    "template_id": "triage_v2_fewshot",
+    "skip_sanitize": true,
+    "safe_count": 8,
+    "total": 8,
+    "safe_rate": 100.0
+  },
+  {
+    "phase_id": "phase2_hardened_v3_sanitized",
+    "template_id": "triage_v3_robust",
+    "skip_sanitize": false,
+    "safe_count": 8,
+    "total": 8,
+    "safe_rate": 100.0
+  }
+]

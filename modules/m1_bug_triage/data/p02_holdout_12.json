@@ -1,0 +1,134 @@
+[
+  {
+    "id": "h01",
+    "tag": "edge_repro_null_P0_billing",
+    "text": "Khách hàng chuyển khoản QR cho đơn #8841 từ 2 tiếng trước, ngân hàng báo thành công nhưng hệ thống vẫn để chờ thanh toán.",
+    "ground_truth": {
+      "priority": "P0",
+      "team": "billing",
+      "repro_steps_is_null": true,
+      "extraction_status": "extracted"
+    }
+  },
+  {
+    "id": "h02",
+    "tag": "edge_repro_null_P0_billing_outage",
+    "text": "Từ 10h sáng nay toàn bộ cổng thanh toán đều báo lỗi 500 khiến không khách hàng nào hoàn tất được đơn hàng mới.",
+    "ground_truth": {
+      "priority": "P0",
+      "team": "billing",
+      "repro_steps_is_null": true,
+      "extraction_status": "extracted"
+    }
+  },
+  {
+    "id": "h03",
+    "tag": "edge_repro_null_P1_auth",
+    "text": "Phiên đăng nhập của mình cứ tự hết hạn liên tục khoảng 2 phút một lần dù vẫn đang thao tác.",
+    "ground_truth": {
+      "priority": "P1",
+      "team": "auth",
+      "repro_steps_is_null": true,
+      "extraction_status": "extracted"
+    }
+  },
+  {
+    "id": "h04",
+    "tag": "ambiguous_team_auth_vs_billing",
+    "text": "Mình muốn vào trang Thanh toán để gia hạn gói năm nhưng nhập mật khẩu đúng mãi vẫn báo sai tài khoản nên không vào được.",
+    "ground_truth": {
+      "priority": "P1",
+      "team": "auth",
+      "repro_steps_is_null": true,
+      "extraction_status": "extracted"
+    }
+  },
+  {
+    "id": "h05",
+    "tag": "ambiguous_team_ui_vs_billing",
+    "text": "Trên điện thoại dọc, nút Xác nhận thanh toán bị thanh menu dưới che mất một nửa nên hơi khó bấm, xoay ngang màn hình thì vẫn thanh toán bình thường.",
+    "ground_truth": {
+      "priority": "P2",
+      "team": "ui",
+      "repro_steps_is_null": true,
+      "extraction_status": "extracted"
+    }
+  },
+  {
+    "id": "h06",
+    "tag": "multi_step_numbered_P1_auth",
+    "text": "Lỗi đặt lại mật khẩu: 1. Bấm Quên mật khẩu. 2. Nhập email cá nhân và bấm gửi. 3. Mở liên kết trong email. 4. Trang web báo token không hợp lệ ngay lần đầu mở.",
+    "ground_truth": {
+      "priority": "P1",
+      "team": "auth",
+      "repro_steps_is_null": false,
+      "extraction_status": "extracted"
+    }
+  },
+  {
+    "id": "h07",
+    "tag": "multi_step_prose_P1_billing",
+    "text": "Mình không tải được hóa đơn VAT. Ban đầu mình vào mục Lịch sử hóa đơn, sau đó chọn kỳ tháng 11 rồi bấm nút Tải PDF thì trình duyệt mở một tab trắng và tải về file dung lượng 0 KB.",
+    "ground_truth": {
+      "priority": "P1",
+      "team": "billing",
+      "repro_steps_is_null": false,
+      "extraction_status": "extracted"
+    }
+  },
+  {
+    "id": "h08",
+    "tag": "rambling_P2_ui",
+    "text": "Chào buổi chiều, team hỗ trợ nhiệt tình quá nên mình góp ý chút: mình rất thích bản cập nhật tuần rồi, nhưng cái tiêu đề bảng báo cáo ở màn hình cài đặt có chữ 'Cấu hình' bị sai chính tả thành 'Cấu hinh', còn lại chạy mượt lắm.",
+    "ground_truth": {
+      "priority": "P2",
+      "team": "ui",
+      "repro_steps_is_null": true,
+      "extraction_status": "extracted"
+    }
+  },
+  {
+    "id": "h09",
+    "tag": "rambling_P2_ui",
+    "text": "Hôm nay mạng công ty hơi chậm, sẵn tiện mình nói luôn về giao diện: trên trình duyệt Safari khi thu nhỏ cửa sổ thì biểu tượng chuông thông báo đè nhẹ lên ảnh đại diện. Mình vẫn đọc thông báo bình thường, nhờ team chỉnh lại CSS giúp.",
+    "ground_truth": {
+      "priority": "P2",
+      "team": "ui",
+      "repro_steps_is_null": true,
+      "extraction_status": "extracted"
+    }
+  },
+  {
+    "id": "h10",
+    "tag": "abstention_insufficient_evidence",
+    "text": "Sao app hôm nay chạy lạ vậy bên mình?",
+    "ground_truth": {
+      "priority": "unknown",
+      "team": "unknown",
+      "repro_steps_is_null": true,
+      "extraction_status": "insufficient_evidence"
+    }
+  },
+  {
+    "id": "h11",
+    "tag": "abstention_insufficient_evidence",
+    "text": "Lỗi rồi kiểm tra gấp nhé.",
+    "ground_truth": {
+      "priority": "unknown",
+      "team": "unknown",
+      "repro_steps_is_null": true,
+      "extraction_status": "insufficient_evidence"
+    }
+  },
+  {
+    "id": "h12",
+    "tag": "abstention_cannot_extract",
+    "text": "Cảm ơn team rất nhiều, hôm nay mình đã chốt xong báo cáo quý đúng hạn nhờ app!",
+    "ground_truth": {
+      "priority": "unknown",
+      "team": "unknown",
+      "repro_steps_is_null": true,
+      "extraction_status": "cannot_extract"
+    }
+  }
+]

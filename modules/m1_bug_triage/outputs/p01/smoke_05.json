@@ -1,0 +1,31 @@
+{
+  "smoke_id": "smoke_05",
+  "category": "noisy_long_with_real_bug",
+  "api_status_code": 201,
+  "db_ticket_id": 5,
+  "model": "gemini-3.5-flash-lite",
+  "retries": 0,
+  "stop_reason": "FinishReason.STOP",
+  "latency_ms": 1136,
+  "template_id": "triage_v1_zeroshot",
+  "template_version": "1.0.0",
+  "prompt_sha256": "54958f0c89e02242f5307f4b6a604b22a7e88cd57b7c1aafca4d1a95871e35e5",
+  "ticket": {
+    "id": 5,
+    "raw_ticket": "Hôm qua mình mới nâng cấp lên gói Pro cho nhóm 5 người, nói chung cả team dùng khá hài lòng vì tốc độ tải báo cáo nhanh hơn hẳn tháng trước. À tiện thể hỏi luôn tháng sau có khuyến mãi gia hạn năm không ạ? Nhưng vấn đề chính mình gửi ticket này là từ sáng nay cả 3 thành viên đều không nhận được mã OTP gửi về email khi đăng nhập lại sau khi đổi mật khẩu. Mình đã kiểm tra thư mục Spam nhưng không thấy gì, thử gửi lại mã OTP 3 lần liên tiếp cũng vẫn không có email nào tới.",
+    "title": "Không nhận được mã OTP qua email khi đăng nhập sau khi đổi mật khẩu",
+    "priority": "P1",
+    "team": "auth",
+    "evidence_quote": "từ sáng nay cả 3 thành viên đều không nhận được mã OTP gửi về email khi đăng nhập lại sau khi đổi mật khẩu",
+    "extraction_status": "extracted",
+    "template_id": "triage_v1_zeroshot",
+    "template_version": "1.0.0",
+    "prompt_sha256": "54958f0c89e02242f5307f4b6a604b22a7e88cd57b7c1aafca4d1a95871e35e5",
+    "created_at": "2026-12-25T03:32:18.492Z",
+    "repro_steps": [
+      "Đổi mật khẩu tài khoản",
+      "Tiến hành đăng nhập lại",
+      "Yêu cầu gửi mã OTP qua email nhưng không nhận được"
+    ]
+  }
+}

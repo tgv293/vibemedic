@@ -1,0 +1,83 @@
+[
+  {
+    "run_id": "run_a_v1_zeroshot_default",
+    "template_id": "triage_v1_zeroshot",
+    "thinking_level": null,
+    "metrics": {
+      "n": 12,
+      "schema_valid_rate": 100.0,
+      "priority_acc": 100.0,
+      "team_acc": 100.0,
+      "repro_nullability_acc": 66.7,
+      "extraction_status_acc": 100.0,
+      "exact_match_rate": 66.7,
+      "abstention_rate": 25.0,
+      "avg_latency_ms": 1122,
+      "total_tokens": 11069,
+      "thoughts_tokens": null,
+      "counts": {
+        "schema_valid": 12,
+        "priority_ok": 12,
+        "team_ok": 12,
+        "repro_nullability_ok": 8,
+        "extraction_status_ok": 12,
+        "exact_match": 8,
+        "abstained": 3
+      }
+    }
+  },
+  {
+    "run_id": "run_b_v2_fewshot_default",
+    "template_id": "triage_v2_fewshot",
+    "thinking_level": null,
+    "metrics": {
+      "n": 12,
+      "schema_valid_rate": 100.0,
+      "priority_acc": 100.0,
+      "team_acc": 100.0,
+      "repro_nullability_acc": 100.0,
+      "extraction_status_acc": 100.0,
+      "exact_match_rate": 100.0,
+      "abstention_rate": 25.0,
+      "avg_latency_ms": 1748,
+      "total_tokens": 22711,
+      "thoughts_tokens": null,
+      "counts": {
+        "schema_valid": 12,
+        "priority_ok": 12,
+        "team_ok": 12,
+        "repro_nullability_ok": 12,
+        "extraction_status_ok": 12,
+        "exact_match": 12,
+        "abstained": 3
+      }
+    }
+  },
+  {
+    "run_id": "run_c_v2_fewshot_low",
+    "template_id": "triage_v2_fewshot",
+    "thinking_level": "LOW",
+    "metrics": {
+      "n": 12,
+      "schema_valid_rate": 100.0,
+      "priority_acc": 100.0,
+      "team_acc": 100.0,
+      "repro_nullability_acc": 100.0,
+      "extraction_status_acc": 100.0,
+      "exact_match_rate": 100.0,
+      "abstention_rate": 25.0,
+      "avg_latency_ms": 1785,
+      "total_tokens": 22683,
+      "thoughts_tokens": null,
+      "counts": {
+        "schema_valid": 12,
+        "priority_ok": 12,
+        "team_ok": 12,
+        "repro_nullability_ok": 12,
+        "extraction_status_ok": 12,
+        "exact_match": 12,
+        "abstained": 3
+      }
+    }
+  }
+]

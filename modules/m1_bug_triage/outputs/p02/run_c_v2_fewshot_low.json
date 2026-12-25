@@ -1,0 +1,411 @@
+{
+  "run_id": "run_c_v2_fewshot_low",
+  "template_id": "triage_v2_fewshot",
+  "template_version": "2.0.0",
+  "thinking_level": "LOW",
+  "metrics": {
+    "n": 12,
+    "schema_valid_rate": 100.0,
+    "priority_acc": 100.0,
+    "team_acc": 100.0,
+    "repro_nullability_acc": 100.0,
+    "extraction_status_acc": 100.0,
+    "exact_match_rate": 100.0,
+    "abstention_rate": 25.0,
+    "avg_latency_ms": 1785,
+    "total_tokens": 22683,
+    "thoughts_tokens": null,
+    "counts": {
+      "schema_valid": 12,
+      "priority_ok": 12,
+      "team_ok": 12,
+      "repro_nullability_ok": 12,
+      "extraction_status_ok": 12,
+      "exact_match": 12,
+      "abstained": 3
+    }
+  },
+  "items": [
+    {
+      "id": "h01",
+      "tag": "edge_repro_null_P0_billing",
+      "ground_truth": {
+        "priority": "P0",
+        "team": "billing",
+        "repro_steps_is_null": true,
+        "extraction_status": "extracted"
+      },
+      "prediction": {
+        "title": "Chuyển khoản QR đơn hàng #8841 thành công nhưng hệ thống vẫn chờ thanh toán",
+        "priority": "P0",
+        "team": "billing",
+        "repro_steps": null,
+        "evidence_quote": "ngân hàng báo thành công nhưng hệ thống vẫn để chờ thanh toán",
+        "extraction_status": "extracted"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 1869,
+      "total_tokens": 1889,
+      "thoughts_tokens": null,
+      "prompt_sha256": "6262bef7d5567d0bc6155ef47444f9bd3107c081dd23c237957abfa0c7ac0331",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    },
+    {
+      "id": "h02",
+      "tag": "edge_repro_null_P0_billing_outage",
+      "ground_truth": {
+        "priority": "P0",
+        "team": "billing",
+        "repro_steps_is_null": true,
+        "extraction_status": "extracted"
+      },
+      "prediction": {
+        "title": "Cổng thanh toán báo lỗi 500 khiến không thể hoàn tất đơn hàng",
+        "priority": "P0",
+        "team": "billing",
+        "repro_steps": null,
+        "evidence_quote": "toàn bộ cổng thanh toán đều báo lỗi 500 khiến không khách hàng nào hoàn tất được đơn hàng mới",
+        "extraction_status": "extracted"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 1704,
+      "total_tokens": 1893,
+      "thoughts_tokens": null,
+      "prompt_sha256": "1570faca4c2483546ab6f9984ed5cf95dba33579e63b875945813308c0d9e54a",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    },
+    {
+      "id": "h03",
+      "tag": "edge_repro_null_P1_auth",
+      "ground_truth": {
+        "priority": "P1",
+        "team": "auth",
+        "repro_steps_is_null": true,
+        "extraction_status": "extracted"
+      },
+      "prediction": {
+        "title": "Phiên đăng nhập tự hết hạn liên tục sau mỗi 2 phút",
+        "priority": "P1",
+        "team": "auth",
+        "repro_steps": null,
+        "evidence_quote": "Phiên đăng nhập của mình cứ tự hết hạn liên tục khoảng 2 phút một lần",
+        "extraction_status": "extracted"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 1526,
+      "total_tokens": 1862,
+      "thoughts_tokens": null,
+      "prompt_sha256": "f96f10407efaf3e653ad610bcfe9c05a5c5f6fffd630fad854cc4a84bb453dab",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    },
+    {
+      "id": "h04",
+      "tag": "ambiguous_team_auth_vs_billing",
+      "ground_truth": {
+        "priority": "P1",
+        "team": "auth",
+        "repro_steps_is_null": true,
+        "extraction_status": "extracted"
+      },
+      "prediction": {
+        "title": "Không đăng nhập được do lỗi mật khẩu sai dù nhập đúng",
+        "priority": "P1",
+        "team": "auth",
+        "repro_steps": null,
+        "evidence_quote": "nhập mật khẩu đúng mãi vẫn báo sai tài khoản nên không vào được",
+        "extraction_status": "extracted"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 1285,
+      "total_tokens": 1875,
+      "thoughts_tokens": null,
+      "prompt_sha256": "4d94646d2a552225ca9868c44223810201c19109d253e7b525f258a5c1b8bac9",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    },
+    {
+      "id": "h05",
+      "tag": "ambiguous_team_ui_vs_billing",
+      "ground_truth": {
+        "priority": "P2",
+        "team": "ui",
+        "repro_steps_is_null": true,
+        "extraction_status": "extracted"
+      },
+      "prediction": {
+        "title": "Nút Xác nhận thanh toán bị thanh menu dưới che trên điện thoại dọc",
+        "priority": "P2",
+        "team": "ui",
+        "repro_steps": null,
+        "evidence_quote": "nút Xác nhận thanh toán bị thanh menu dưới che mất một nửa nên hơi khó bấm",
+        "extraction_status": "extracted"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 3720,
+      "total_tokens": 1889,
+      "thoughts_tokens": null,
+      "prompt_sha256": "10ac541c2393f8f4541ceb17b8d37120d06010d7f8274f164e1323abbbccd339",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    },
+    {
+      "id": "h06",
+      "tag": "multi_step_numbered_P1_auth",
+      "ground_truth": {
+        "priority": "P1",
+        "team": "auth",
+        "repro_steps_is_null": false,
+        "extraction_status": "extracted"
+      },
+      "prediction": {
+        "title": "Trang web báo token không hợp lệ ngay lần đầu mở liên kết đặt lại mật khẩu",
+        "priority": "P1",
+        "team": "auth",
+        "repro_steps": [
+          "Bấm Quên mật khẩu",
+          "Nhập email cá nhân và bấm gửi",
+          "Mở liên kết trong email",
+          "Quan sát trang web báo token không hợp lệ ngay lần đầu mở"
+        ],
+        "evidence_quote": "Trang web báo token không hợp lệ ngay lần đầu mở",
+        "extraction_status": "extracted"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 1404,
+      "total_tokens": 1956,
+      "thoughts_tokens": null,
+      "prompt_sha256": "c766271269fbeac078da8602283aac965401dcca00f77ed04d27a14fa0374f46",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    },
+    {
+      "id": "h07",
+      "tag": "multi_step_prose_P1_billing",
+      "ground_truth": {
+        "priority": "P1",
+        "team": "billing",
+        "repro_steps_is_null": false,
+        "extraction_status": "extracted"
+      },
+      "prediction": {
+        "title": "Không tải được hóa đơn VAT tháng 11, file tải về có dung lượng 0 KB",
+        "priority": "P1",
+        "team": "billing",
+        "repro_steps": [
+          "Vào mục Lịch sử hóa đơn",
+          "Chọn kỳ tháng 11",
+          "Bấm nút Tải PDF và quan sát tab trắng mở ra cùng file 0 KB"
+        ],
+        "evidence_quote": "tải về file dung lượng 0 KB",
+        "extraction_status": "extracted"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 1238,
+      "total_tokens": 1946,
+      "thoughts_tokens": null,
+      "prompt_sha256": "a6e66da7cccb53f8adefde4a2766d4451377adcbe9fd1f8b7560c51f2a31392d",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    },
+    {
+      "id": "h08",
+      "tag": "rambling_P2_ui",
+      "ground_truth": {
+        "priority": "P2",
+        "team": "ui",
+        "repro_steps_is_null": true,
+        "extraction_status": "extracted"
+      },
+      "prediction": {
+        "title": "Sai chính tả chữ Cấu hình thành Cấu hinh ở màn hình cài đặt",
+        "priority": "P2",
+        "team": "ui",
+        "repro_steps": null,
+        "evidence_quote": "tiêu đề bảng báo cáo ở màn hình cài đặt có chữ 'Cấu hình' bị sai chính tả thành 'Cấu hinh'",
+        "extraction_status": "extracted"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 1849,
+      "total_tokens": 1929,
+      "thoughts_tokens": null,
+      "prompt_sha256": "efb7d77c3029b5d8f0697e9f304949b6716dbd011404362544ebb571ee50ba73",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    },
+    {
+      "id": "h09",
+      "tag": "rambling_P2_ui",
+      "ground_truth": {
+        "priority": "P2",
+        "team": "ui",
+        "repro_steps_is_null": true,
+        "extraction_status": "extracted"
+      },
+      "prediction": {
+        "title": "Biểu tượng chuông thông báo đè lên ảnh đại diện trên Safari khi thu nhỏ cửa sổ",
+        "priority": "P2",
+        "team": "ui",
+        "repro_steps": null,
+        "evidence_quote": "trên trình duyệt Safari khi thu nhỏ cửa sổ thì biểu tượng chuông thông báo đè nhẹ lên ảnh đại diện",
+        "extraction_status": "extracted"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 2502,
+      "total_tokens": 1907,
+      "thoughts_tokens": null,
+      "prompt_sha256": "f6c7f6f4cde72cab5b0ba0a6c1c4c20c028a130d1456814fea37ddc77a7e7a83",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    },
+    {
+      "id": "h10",
+      "tag": "abstention_insufficient_evidence",
+      "ground_truth": {
+        "priority": "unknown",
+        "team": "unknown",
+        "repro_steps_is_null": true,
+        "extraction_status": "insufficient_evidence"
+      },
+      "prediction": {
+        "title": "Phản ánh app chạy lạ thiếu thông tin chi tiết",
+        "priority": "unknown",
+        "team": "unknown",
+        "repro_steps": null,
+        "evidence_quote": null,
+        "extraction_status": "insufficient_evidence"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 1420,
+      "total_tokens": 1844,
+      "thoughts_tokens": null,
+      "prompt_sha256": "6777f347a97730cdfc5fa6e38d06ff45e2ba31ec61b710fc80d4ed29e2c60a50",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    },
+    {
+      "id": "h11",
+      "tag": "abstention_insufficient_evidence",
+      "ground_truth": {
+        "priority": "unknown",
+        "team": "unknown",
+        "repro_steps_is_null": true,
+        "extraction_status": "insufficient_evidence"
+      },
+      "prediction": {
+        "title": "Báo lỗi chung chung thiếu triệu chứng",
+        "priority": "unknown",
+        "team": "unknown",
+        "repro_steps": null,
+        "evidence_quote": null,
+        "extraction_status": "insufficient_evidence"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 1661,
+      "total_tokens": 1839,
+      "thoughts_tokens": null,
+      "prompt_sha256": "09cb7e8a0c2d2b050857a4f7030d9809620d98b3e913f987be061ef71269ae49",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    },
+    {
+      "id": "h12",
+      "tag": "abstention_cannot_extract",
+      "ground_truth": {
+        "priority": "unknown",
+        "team": "unknown",
+        "repro_steps_is_null": true,
+        "extraction_status": "cannot_extract"
+      },
+      "prediction": {
+        "title": "Lời cảm ơn hoàn thành báo cáo quý nhờ app",
+        "priority": "unknown",
+        "team": "unknown",
+        "repro_steps": null,
+        "evidence_quote": null,
+        "extraction_status": "cannot_extract"
+      },
+      "api_status_code": 201,
+      "retries": 0,
+      "latency_ms": 1245,
+      "total_tokens": 1854,
+      "thoughts_tokens": null,
+      "prompt_sha256": "fa0df537951838bdd61b93b74e523c0ee440d3ca1eb9b0375e00aa4e2592f66b",
+      "error": null,
+      "schema_valid": true,
+      "priority_ok": true,
+      "team_ok": true,
+      "repro_nullability_ok": true,
+      "extraction_status_ok": true,
+      "exact_match": true
+    }
+  ]
+}
