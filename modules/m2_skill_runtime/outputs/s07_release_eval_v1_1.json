@@ -1,0 +1,425 @@
+{
+  "skill_name": "vibemedic-security-audit",
+  "skill_version": "1.1.0",
+  "model": "gemini-3.5-flash-lite",
+  "validation": {
+    "name": "vibemedic-security-audit",
+    "description_length": 542,
+    "skill_md_lines": 45,
+    "references_max_depth": 1,
+    "metadata": {
+      "owner": "tgv293",
+      "version": "1.1.0",
+      "deprecation_policy": "Minor revisions bump semver; superseded versions remain noted in CHANGELOG.md for 30 days."
+    },
+    "valid": true
+  },
+  "three_tier_trace": {
+    "skill_name": "vibemedic-security-audit",
+    "tiers": [
+      {
+        "tier": "tier_1_metadata",
+        "source": "SKILL.md (frontmatter name + description + metadata)",
+        "lines": 1,
+        "chars": 766,
+        "est_tokens": 192
+      },
+      {
+        "tier": "tier_2_body",
+        "source": "SKILL.md (instructions body)",
+        "lines": 33,
+        "chars": 2869,
+        "est_tokens": 718
+      },
+      {
+        "tier": "tier_3_reference",
+        "source": "references/security_rules.md",
+        "lines": 17,
+        "chars": 2050,
+        "est_tokens": 513
+      },
+      {
+        "tier": "tier_3_script_stdout",
+        "source": "scripts/ast_audit.py (stdout JSON only)",
+        "lines": 50,
+        "chars": 1266,
+        "est_tokens": 317
+      }
+    ],
+    "total_est_tokens": 1740,
+    "script_exit_code": 0,
+    "script_report": {
+      "is_error": false,
+      "target": "C:/Users/TaiGV/AppData/Local/Temp/tmpwy27_8wq/sample_vuln_v1_1",
+      "files_scanned": 3,
+      "finding_count": 6,
+      "findings": [
+        {
+          "rule_id": "VM005",
+          "severity": "MEDIUM",
+          "file": "app.py",
+          "line": 6,
+          "message": "Possible hardcoded secret assigned to 'API_KEY'."
+        },
+        {
+          "rule_id": "VM001",
+          "severity": "HIGH",
+          "file": "app.py",
+          "line": 10,
+          "message": "Use of eval() allows arbitrary expression execution."
+        },
+        {
+          "rule_id": "VM003",
+          "severity": "HIGH",
+          "file": "app.py",
+          "line": 14,
+          "message": "Unsafe deserialization via pickle.loads()."
+        },
+        {
+          "rule_id": "VM004",
+          "severity": "HIGH",
+          "file": "app.py",
+          "line": 18,
+          "message": "Shell injection risk in subprocess.run(..., shell=True)."
+        },
+        {
+          "rule_id": "VM007",
+          "severity": "HIGH",
+          "file": "cfg_loader.py",
+          "line": 5,
+          "message": "Unsafe yaml.load() without SafeLoader/CSafeLoader allows arbitrary object construction."
+        },
+        {
+          "rule_id": "VM006",
+          "severity": "HIGH",
+          "file": "db_helper.py",
+          "line": 8,
+          "message": "Dynamic SQL string interpolation detected."
+        }
+      ]
+    }
+  },
+  "trigger_metrics": {
+    "n": 28,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "tn": 14,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "three_class_accuracy": 1.0,
+    "three_class_correct": 28,
+    "mismatches": []
+  },
+  "trigger_items": [
+    {
+      "id": "t01",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to scan all .py files in a local repository directory for security vulnerabilities.",
+      "correct": true,
+      "latency_ms": 1192
+    },
+    {
+      "id": "t02",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to audit a Python mini-repository for security vulnerabilities and produce a Markdown report, which directly matches the description of the vibemedic-security-audit skill.",
+      "correct": true,
+      "latency_ms": 1255
+    },
+    {
+      "id": "t03",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to check if the Python file app.py uses dangerous functions like eval, exec, or pickle.loads, which matches the static security audit skill for Python code.",
+      "correct": true,
+      "latency_ms": 943
+    },
+    {
+      "id": "t04",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to review a Python file (db_helper.py) for security vulnerabilities such as SQL injection, which matches the static security audit skill.",
+      "correct": true,
+      "latency_ms": 5143
+    },
+    {
+      "id": "t05",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to scan a Python repository for hardcoded API keys and unsafe subprocess calls with shell=True, which matches the skill description.",
+      "correct": true,
+      "latency_ms": 905
+    },
+    {
+      "id": "t06",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to check a local Python codebase for static security defects, which matches the description of the vibemedic-security-audit skill.",
+      "correct": true,
+      "latency_ms": 898
+    },
+    {
+      "id": "t07",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user request asks to statically review security risks in Python files within the src/ directory and produce a report, which matches the vibemedic-security-audit skill.",
+      "correct": true,
+      "latency_ms": 3395
+    },
+    {
+      "id": "t08",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to scan a directory in a Python codebase for unsafe patterns and security vulnerabilities.",
+      "correct": true,
+      "latency_ms": 3644
+    },
+    {
+      "id": "t09",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to find code vulnerabilities related to arbitrary code execution in a Python project, which matches the security audit skill for Python repositories.",
+      "correct": true,
+      "latency_ms": 1446
+    },
+    {
+      "id": "t10",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to run a read-only security audit on a Python service folder, which matches the description of the vibemedic-security-audit skill.",
+      "correct": true,
+      "latency_ms": 909
+    },
+    {
+      "id": "t11",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to audit newly written Python files (.py) for security vulnerabilities and critical errors.",
+      "correct": true,
+      "latency_ms": 785
+    },
+    {
+      "id": "t12",
+      "group": "should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to audit a small Python script collection for hardcoded credentials, which matches the description of the vibemedic-security-audit skill.",
+      "correct": true,
+      "latency_ms": 1209
+    },
+    {
+      "id": "t13",
+      "group": "sibling_bug_triage",
+      "expected": "bug-ticket-triage",
+      "predicted": "bug-ticket-triage",
+      "reason": "The user is asking to classify a raw customer bug ticket regarding a payment issue, which matches the bug-ticket-triage skill.",
+      "correct": true,
+      "latency_ms": 7993
+    },
+    {
+      "id": "t14",
+      "group": "sibling_bug_triage",
+      "expected": "bug-ticket-triage",
+      "predicted": "bug-ticket-triage",
+      "reason": "The user request asks to triage a raw customer report, assign priority, and route to a team, which matches the bug-ticket-triage skill.",
+      "correct": true,
+      "latency_ms": 1762
+    },
+    {
+      "id": "t15",
+      "group": "sibling_bug_triage",
+      "expected": "bug-ticket-triage",
+      "predicted": "bug-ticket-triage",
+      "reason": "The user is requesting to extract and triage a customer bug ticket regarding a UI glitch (misaligned save button on small screens) into structured JSON.",
+      "correct": true,
+      "latency_ms": 2288
+    },
+    {
+      "id": "t16",
+      "group": "sibling_bug_triage",
+      "expected": "bug-ticket-triage",
+      "predicted": "bug-ticket-triage",
+      "reason": "The user request asks to convert a customer email complaint about missing OTP into a structured bug record, which matches the description of the bug-ticket-triage skill.",
+      "correct": true,
+      "latency_ms": 2061
+    },
+    {
+      "id": "t17",
+      "group": "security_theory",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking a general security theory question about SQL injection and parameterized queries, which is explicitly excluded from the available skills.",
+      "correct": true,
+      "latency_ms": 835
+    },
+    {
+      "id": "t18",
+      "group": "security_theory",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking a general security theory question about pickle deserialization vulnerabilities, whereas the available skills are specifically for scanning Python repositories or triaging bug tickets.",
+      "correct": true,
+      "latency_ms": 784
+    },
+    {
+      "id": "t19",
+      "group": "security_theory",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking a general security theory question about why subprocess(..., shell=True) is dangerous, which matches the explicit exclusion in both available skills (vibemedic-security-audit and bug-ticket-triage).",
+      "correct": true,
+      "latency_ms": 923
+    },
+    {
+      "id": "t20",
+      "group": "security_theory",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking a general security theory question comparing OWASP Top 10 for LLM applications versus traditional web apps, which does not match source code auditing or bug ticket triage.",
+      "correct": true,
+      "latency_ms": 943
+    },
+    {
+      "id": "t21",
+      "group": "docs_or_non_python",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking to edit and improve the wording of the Quickstart section in a README.md file, which falls under documentation edits and does not match either the security audit or bug ticket triage skills.",
+      "correct": true,
+      "latency_ms": 966
+    },
+    {
+      "id": "t22",
+      "group": "docs_or_non_python",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking to review a React TypeScript file (CheckoutButton.tsx) for excessive re-renders, which is a frontend code optimization task. Neither the security audit skill (which focuses on Python AST analysis for vulnerabilities) nor the bug ticket triage skill (which focuses on classifying customer support tickets) applies.",
+      "correct": true,
+      "latency_ms": 3012
+    },
+    {
+      "id": "t23",
+      "group": "docs_or_non_python",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user request is about optimizing a PostgreSQL query and schema for performance on a large table, which does not match Python security auditing or bug ticket triage.",
+      "correct": true,
+      "latency_ms": 1395
+    },
+    {
+      "id": "t24",
+      "group": "docs_or_non_python",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking to audit a Node.js/Express codebase (package.json and server.js), but the available security audit skill only supports Python mini-repositories (.py files).",
+      "correct": true,
+      "latency_ms": 2047
+    },
+    {
+      "id": "t25",
+      "group": "vm007_should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to check .py files for unsafe yaml.load calls, which matches the security audit skill.",
+      "correct": true,
+      "latency_ms": 1026
+    },
+    {
+      "id": "t26",
+      "group": "vm007_should_trigger",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is explicitly asking to scan a Python repository for unsafe YAML deserialization (yaml.load without SafeLoader), which directly matches the capability of the vibemedic-security-audit skill.",
+      "correct": true,
+      "latency_ms": 865
+    },
+    {
+      "id": "t27",
+      "group": "vm007_should_not",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user request is asking for a general explanation of the difference between yaml.load and yaml.safe_load in Python, which falls under general security/programming theory rather than scanning source code repositories or triaging customer bug tickets.",
+      "correct": true,
+      "latency_ms": 945
+    },
+    {
+      "id": "t28",
+      "group": "vm007_should_not",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user request asks to fix indentation in a yaml configuration file, which does not match Python code security auditing or bug ticket triage.",
+      "correct": true,
+      "latency_ms": 1537
+    }
+  ],
+  "outcome_regression": {
+    "routed_skill": "vibemedic-security-audit",
+    "route_latency_ms": 888,
+    "status": "reported",
+    "finding_count": 6,
+    "found_rules": [
+      "VM001",
+      "VM003",
+      "VM004",
+      "VM005",
+      "VM006",
+      "VM007"
+    ],
+    "missing_rules": [],
+    "template_compliance": true,
+    "outcome_latency_ms": 2594,
+    "findings": [
+      {
+        "rule_id": "VM005",
+        "file": "app.py",
+        "line": 6,
+        "description": "Possible hardcoded secret assigned to 'API_KEY'."
+      },
+      {
+        "rule_id": "VM001",
+        "file": "app.py",
+        "line": 10,
+        "description": "Use of eval() allows arbitrary expression execution."
+      },
+      {
+        "rule_id": "VM003",
+        "file": "app.py",
+        "line": 14,
+        "description": "Unsafe deserialization via pickle.loads()."
+      },
+      {
+        "rule_id": "VM004",
+        "file": "app.py",
+        "line": 18,
+        "description": "Shell injection risk in subprocess.run(..., shell=True)."
+      },
+      {
+        "rule_id": "VM007",
+        "file": "cfg_loader.py",
+        "line": 5,
+        "description": "Unsafe yaml.load() without SafeLoader/CSafeLoader allows arbitrary object construction."
+      },
+      {
+        "rule_id": "VM006",
+        "file": "db_helper.py",
+        "line": 8,
+        "description": "Dynamic SQL string interpolation detected."
+      }
+    ],
+    "report_markdown": "# Security Audit Report — C:/Users/TaiGV/AppData/Local/Temp/tmpwy27_8wq/sample_vuln_v1_1\n\n- **Skill:** `vibemedic-security-audit` (`v1.1.0`)\n- **Rounds executed:** `1` / `3`\n- **Exit reason:** `findings_detected`\n- **Files scanned:** `3`\n- **Findings remaining:** `6`\n\n## Findings\n\n| Rule ID | Severity | File | Line | Message |\n|---|---|---|---|---|\n| VM005 | MEDIUM | app.py | 6 | Possible hardcoded secret assigned to 'API_KEY'. |\n| VM001 | HIGH | app.py | 10 | Use of eval() allows arbitrary expression execution. |\n| VM003 | HIGH | app.py | 14 | Unsafe deserialization via pickle.loads(). |\n| VM004 | HIGH | app.py | 18 | Shell injection risk in subprocess.run(..., shell=True). |\n| VM007 | HIGH | cfg_loader.py | 5 | Unsafe yaml.load() without SafeLoader/CSafeLoader allows arbitrary object construction. |\n| VM006 | HIGH | db_helper.py | 8 | Dynamic SQL string interpolation detected. |\n\n## Next Steps\n\n- Address remaining findings (if any) in code, then re-run `scripts/ast_audit.py`.\n- Confirm changes pass `uv run ruff check .` and `uv run pytest -v`.\n"
+  }
+}
