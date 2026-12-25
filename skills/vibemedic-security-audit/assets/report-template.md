@@ -2,7 +2,7 @@
 
 - **Skill:** `vibemedic-security-audit` (`v{{ version }}`)
 - **Rounds executed:** `{{ rounds }}` / `3`
-- **Exit reason:** `{{ exit_reason }}`
+- **Exit reason:** `{{ exit_reason }}` *(one of: `findings_detected`, `clean`, `max_rounds_reached`, `no_progress`)*
 - **Files scanned:** `{{ files_scanned }}`
 - **Findings remaining:** `{{ finding_count }}`
 

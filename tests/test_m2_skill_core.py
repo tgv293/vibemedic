@@ -35,7 +35,7 @@ def test_vibemedic_skill_passes_spec_validation() -> None:
     assert res.skill_md_lines < 250
     assert res.references_max_depth <= 1
     assert res.metadata["owner"] == "tgv293"
-    assert res.metadata["version"] == "1.0.0"
+    assert res.metadata["version"] == "1.1.0"
 
 
 def test_validator_rejects_bad_name_and_nested_references(tmp_path: Path) -> None:
@@ -90,3 +90,40 @@ def test_ast_audit_rejects_path_traversal_and_missing_target(tmp_path: Path) -> 
 
     with pytest.raises(ValueError, match="escapes allowed root"):
         ast_audit.scan_repository(root, outside)
+
+
+def test_vm007_yaml_load_detects_unsafe_and_ignores_safe(tmp_path: Path) -> None:
+    ast_audit = _load_ast_audit()
+    root = tmp_path / "workspace"
+    repo = root / "yaml_repo"
+    repo.mkdir(parents=True)
+
+    (repo / "unsafe_cases.py").write_text(
+        "import yaml\n"
+        "def a(raw):\n"
+        "    return yaml.load(raw)\n"
+        "def b(raw):\n"
+        "    return yaml.load(raw, Loader=yaml.UnsafeLoader)\n"
+        "def c(raw):\n"
+        "    return yaml.load(raw, Loader=yaml.Loader)\n",
+        encoding="utf-8",
+    )
+    (repo / "safe_cases.py").write_text(
+        "import yaml\n"
+        "from yaml import CSafeLoader\n"
+        "def s1(raw):\n"
+        "    return yaml.safe_load(raw)\n"
+        "def s2(raw):\n"
+        "    return yaml.load(raw, Loader=yaml.SafeLoader)\n"
+        "def s3(raw):\n"
+        "    return yaml.load(raw, Loader=CSafeLoader)\n",
+        encoding="utf-8",
+    )
+
+    report = ast_audit.scan_repository(root, repo)
+    vm007 = [f for f in report["findings"] if f["rule_id"] == "VM007"]
+    assert len(vm007) == 3
+    assert all(f["file"] == "unsafe_cases.py" and f["severity"] == "HIGH" for f in vm007)
+    assert sorted(f["line"] for f in vm007) == [3, 5, 7]
+    # Zero false positives on safe_cases.py
+    assert not any(f["file"] == "safe_cases.py" for f in report["findings"])

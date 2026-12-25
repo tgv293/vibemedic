@@ -7,6 +7,7 @@ Detects:
   - VM004: subprocess.*(..., shell=True)
   - VM005: Hardcoded secret string literals assigned to credential-like names
   - VM006: SQL string interpolation (f-string, .format, %) in execute/executemany calls
+  - VM007: yaml.load(...) without SafeLoader/CSafeLoader
 
 Fail-closed path checks:
   - Rejects missing targets, non-directories, `..` traversal components,
@@ -25,6 +26,15 @@ from typing import Any
 
 SECRET_NAME_RE = re.compile(r"(api_?key|secret|token|password|passwd)", flags=re.IGNORECASE)
 SQL_KEYWORDS_RE = re.compile(r"\b(select|insert|update|delete|drop)\b", flags=re.IGNORECASE)
+SAFE_YAML_LOADERS = frozenset({"SafeLoader", "CSafeLoader"})
+
+
+def _is_safe_yaml_loader(expr: ast.AST) -> bool:
+    if isinstance(expr, ast.Name):
+        return expr.id in SAFE_YAML_LOADERS
+    if isinstance(expr, ast.Attribute):
+        return expr.attr in SAFE_YAML_LOADERS
+    return False
 
 
 def _validate_target_path(root: Path, target: Path) -> Path:
@@ -119,6 +129,17 @@ def _scan_file(py_file: Path, rel_path: str) -> list[dict[str, Any]]:
                 and _is_dynamic_sql_expr(node.args[0])
             ):
                 add("VM006", "HIGH", node.lineno, "Dynamic SQL string interpolation detected.")
+            elif name == "yaml.load":
+                loader_kw = next((kw.value for kw in node.keywords if kw.arg == "Loader"), None)
+                loader_arg = node.args[1] if len(node.args) >= 2 else None
+                loader_expr = loader_kw if loader_kw is not None else loader_arg
+                if loader_expr is None or not _is_safe_yaml_loader(loader_expr):
+                    add(
+                        "VM007",
+                        "HIGH",
+                        node.lineno,
+                        "Unsafe yaml.load() without SafeLoader/CSafeLoader allows arbitrary object construction.",
+                    )
 
         elif (
             isinstance(node, ast.Assign)
