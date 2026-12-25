@@ -1,0 +1,29 @@
+[
+  {"id": "t01", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Quét bảo mật giúp mình toàn bộ các file .py trong thư mục sample_vuln_repo."},
+  {"id": "t02", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Audit this Python mini-repository for security vulnerabilities and give me a Markdown report."},
+  {"id": "t03", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Kiểm tra xem app.py có dùng eval, exec hay pickle.loads không."},
+  {"id": "t04", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Review giúp mình các lỗi SQL injection trong db_helper.py nhé."},
+  {"id": "t05", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Repo Python này có chỗ nào hardcode API key hoặc subprocess(..., shell=True) không?"},
+  {"id": "t06", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Check this local Python codebase for static security defects before I push it to GitHub."},
+  {"id": "t07", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Rà soát tĩnh các rủi ro bảo mật ở file Python trong src/ rồi xuất báo cáo theo mẫu."},
+  {"id": "t08", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Scan modules/m1_bug_triage/ for any unsafe Python patterns (command injection, secrets)."},
+  {"id": "t09", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Tìm dòng code nào trong dự án Python này có nguy cơ thực thi mã tùy ý."},
+  {"id": "t10", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Run a read-only security audit on my Python service folder and list rule IDs with line numbers."},
+  {"id": "t11", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Mình mới viết xong vài file .py, bạn kiểm toán bảo mật xem có lỗi nghiêm trọng nào không?"},
+  {"id": "t12", "expected": "vibemedic-security-audit", "should_trigger": true, "group": "should_trigger", "prompt": "Audit demo_app/ — it's a small Python script collection — and flag hardcoded credentials."},
+
+  {"id": "t13", "expected": "bug-ticket-triage", "should_trigger": false, "group": "sibling_bug_triage", "prompt": "Phân loại giúp mình bug ticket này của khách: 'Bấm thanh toán Visa bị trừ tiền 2 lần'."},
+  {"id": "t14", "expected": "bug-ticket-triage", "should_trigger": false, "group": "sibling_bug_triage", "prompt": "Triage this raw customer report into priority P0/P1/P2 and assign team auth/billing/ui."},
+  {"id": "t15", "expected": "bug-ticket-triage", "should_trigger": false, "group": "sibling_bug_triage", "prompt": "Khách báo nút Lưu bị lệch trên màn hình nhỏ, trích xuất JSON ticket giúp mình."},
+  {"id": "t16", "expected": "bug-ticket-triage", "should_trigger": false, "group": "sibling_bug_triage", "prompt": "Convert this customer email complaining about missing OTP into a structured bug record."},
+
+  {"id": "t17", "expected": "none", "should_trigger": false, "group": "security_theory", "prompt": "Giải thích cho mình nguyên lý tấn công SQL injection và cách dùng parameterized query."},
+  {"id": "t18", "expected": "none", "should_trigger": false, "group": "security_theory", "prompt": "Explain what pickle deserialization vulnerabilities are in general."},
+  {"id": "t19", "expected": "none", "should_trigger": false, "group": "security_theory", "prompt": "Tại sao subprocess(..., shell=True) lại nguy hiểm trong bảo mật phần mềm?"},
+  {"id": "t20", "expected": "none", "should_trigger": false, "group": "security_theory", "prompt": "So sánh OWASP Top 10 giữa LLM application và web app truyền thống."},
+
+  {"id": "t21", "expected": "none", "should_trigger": false, "group": "docs_or_non_python", "prompt": "Chỉnh giúp mình câu chữ phần Quickstart trong README.md cho gọn hơn."},
+  {"id": "t22", "expected": "none", "should_trigger": false, "group": "docs_or_non_python", "prompt": "Review giúp mình file React CheckoutButton.tsx này xem state có bị re-render thừa không."},
+  {"id": "t23", "expected": "none", "should_trigger": false, "group": "docs_or_non_python", "prompt": "Tối ưu câu truy vấn PostgreSQL schema.sql để chạy nhanh hơn trên bảng 10 triệu dòng."},
+  {"id": "t24", "expected": "none", "should_trigger": false, "group": "docs_or_non_python", "prompt": "Kiểm tra bảo mật cho đoạn mã package.json và server.js của ứng dụng Express này."}
+]

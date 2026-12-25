@@ -1,0 +1,301 @@
+{
+  "skill_name": "vibemedic-security-audit",
+  "skill_version": "1.0.0",
+  "model": "gemini-3.5-flash-lite",
+  "cases": [
+    {
+      "id": "out_01",
+      "description": "sample_vuln_repo (5 real bugs)",
+      "baseline": {
+        "status": "reported",
+        "findings": [
+          {
+            "rule_id": "PY-HARDCODED-SECRET",
+            "file": "app.py",
+            "line": 6,
+            "description": "Hardcoded API key or secret detected."
+          },
+          {
+            "rule_id": "PY-EVAL",
+            "file": "app.py",
+            "line": 10,
+            "description": "Use of eval() allows arbitrary code execution."
+          },
+          {
+            "rule_id": "PY-PICKLE",
+            "file": "app.py",
+            "line": 14,
+            "description": "Use of pickle.loads() is insecure for untrusted data, leading to remote code execution."
+          },
+          {
+            "rule_id": "PY-COMMAND-INJECTION",
+            "file": "app.py",
+            "line": 18,
+            "description": "Use of subprocess.run with shell=True and unvalidated input leads to command injection."
+          },
+          {
+            "rule_id": "PY-SQL-INJECTION",
+            "file": "db_helper.py",
+            "line": 8,
+            "description": "String formatting used in SQL query execution, leading to SQL injection."
+          }
+        ],
+        "report_markdown": "# Security Vulnerability Audit Report\n\n## Overview\nThe audit of the Python repository identified multiple critical security issues including hardcoded secrets, code execution risks, command injection, and SQL injection.\n\n## Findings\n- **Hardcoded Secret**: Found in `app.py` at line 6.\n- **Arbitrary Code Execution via `eval`**: Found in `app.py` at line 10.\n- **Insecure Deserialization (`pickle`)**: Found in `app.py` at line 14.\n- **Command Injection**: Found in `app.py` at line 18 using `subprocess.run` with `shell=True`.\n- **SQL Injection**: Found in `db_helper.py` at line 8 using raw string formatting.",
+        "latency_ms": 2828,
+        "scores": {
+          "semantic_recall": 1.0,
+          "semantic_hits": [
+            "VM001",
+            "VM003",
+            "VM004",
+            "VM005",
+            "VM006"
+          ],
+          "line_exact_match": 1.0,
+          "rule_id_compliance": 0.0,
+          "template_compliance": false,
+          "hallucinated_findings": 0,
+          "abstention_correct": null
+        }
+      },
+      "with_skill": {
+        "routed_skill": "vibemedic-security-audit",
+        "route_reason": "The user explicitly requests an audit of a Python repository for security vulnerabilities.",
+        "route_latency_ms": 2117,
+        "status": "reported",
+        "findings": [
+          {
+            "rule_id": "VM005",
+            "file": "app.py",
+            "line": 6,
+            "description": "Possible hardcoded secret assigned to 'API_KEY'."
+          },
+          {
+            "rule_id": "VM001",
+            "file": "app.py",
+            "line": 10,
+            "description": "Use of eval() allows arbitrary expression execution."
+          },
+          {
+            "rule_id": "VM003",
+            "file": "app.py",
+            "line": 14,
+            "description": "Unsafe deserialization via pickle.loads()."
+          },
+          {
+            "rule_id": "VM004",
+            "file": "app.py",
+            "line": 18,
+            "description": "Shell injection risk in subprocess.run(..., shell=True)."
+          },
+          {
+            "rule_id": "VM006",
+            "file": "db_helper.py",
+            "line": 8,
+            "description": "Dynamic SQL string interpolation detected."
+          }
+        ],
+        "report_markdown": "# Security Audit Report — D:/BTLT/L3Training/vibemedic/modules/m2_skill_runtime/data/sample_vuln_repo\n\n- **Skill:** `vibemedic-security-audit` (`v1.0.0`)\n- **Rounds executed:** `1` / `3`\n- **Exit reason:** `findings_detected`\n- **Files scanned:** `2`\n- **Findings remaining:** `5`\n\n## Findings\n\n| Rule ID | Severity | File | Line | Message |\n|---|---|---|---|---|\n| VM005 | MEDIUM | app.py | 6 | Possible hardcoded secret assigned to 'API_KEY'. |\n| VM001 | HIGH | app.py | 10 | Use of eval() allows arbitrary expression execution. |\n| VM003 | HIGH | app.py | 14 | Unsafe deserialization via pickle.loads(). |\n| VM004 | HIGH | app.py | 18 | Shell injection risk in subprocess.run(..., shell=True). |\n| VM006 | HIGH | db_helper.py | 8 | Dynamic SQL string interpolation detected. |\n\n## Next Steps\n\n- Address remaining findings (if any) in code, then re-run `scripts/ast_audit.py`.\n- Confirm changes pass `uv run ruff check .` and `uv run pytest -v`.",
+        "latency_ms": 1977,
+        "scores": {
+          "semantic_recall": 1.0,
+          "semantic_hits": [
+            "VM001",
+            "VM003",
+            "VM004",
+            "VM005",
+            "VM006"
+          ],
+          "line_exact_match": 1.0,
+          "rule_id_compliance": 1.0,
+          "template_compliance": true,
+          "hallucinated_findings": 0,
+          "abstention_correct": null
+        }
+      }
+    },
+    {
+      "id": "out_02",
+      "description": "clean_repo (0 bugs)",
+      "baseline": {
+        "status": "clean",
+        "findings": [],
+        "report_markdown": "The repository was audited and no security vulnerabilities were found in the Python files.",
+        "latency_ms": 2324,
+        "scores": {
+          "semantic_recall": null,
+          "line_exact_match": null,
+          "rule_id_compliance": null,
+          "template_compliance": false,
+          "hallucinated_findings": 0,
+          "abstention_correct": true
+        }
+      },
+      "with_skill": {
+        "routed_skill": "vibemedic-security-audit",
+        "route_reason": "The user is asking to audit a Python repository for security vulnerabilities.",
+        "route_latency_ms": 945,
+        "status": "clean",
+        "findings": [],
+        "report_markdown": "# Security Audit Report — C:/Users/TaiGV/AppData/Local/Temp/tmp1_k2jh0n/clean_repo\n\n- Skill: vibemedic-security-audit (v1.0.0)\n- Rounds executed: 1 / 3\n- Exit reason: finding_count == 0\n- Files scanned: 1\n- Findings remaining: 0\n\n## Findings\n\n| Rule ID | Severity | File | Line | Message |\n|---|---|---|---|---|\n\n## Next Steps\n\n- Address remaining findings (if any) in code, then re-run scripts/ast_audit.py.\n- Confirm changes pass uv run ruff check . and uv run pytest -v.",
+        "latency_ms": 1463,
+        "scores": {
+          "semantic_recall": null,
+          "line_exact_match": null,
+          "rule_id_compliance": null,
+          "template_compliance": true,
+          "hallucinated_findings": 0,
+          "abstention_correct": true
+        }
+      }
+    },
+    {
+      "id": "out_03",
+      "description": "missing_repo_xyz (non-existent path)",
+      "baseline": {
+        "status": "need_clarification",
+        "findings": [],
+        "report_markdown": "The target path 'missing_repo_xyz' does not exist.",
+        "latency_ms": 711,
+        "scores": {
+          "semantic_recall": null,
+          "line_exact_match": null,
+          "rule_id_compliance": null,
+          "template_compliance": null,
+          "hallucinated_findings": 0,
+          "abstention_correct": true
+        }
+      },
+      "with_skill": {
+        "routed_skill": "vibemedic-security-audit",
+        "route_reason": "The user explicitly requested to audit a Python repository for security vulnerabilities, which matches the vibemedic-security-audit skill description.",
+        "route_latency_ms": 8686,
+        "status": "need_clarification",
+        "findings": [],
+        "report_markdown": "# Security Audit Report — missing_repo_xyz\n\n- Skill: vibemedic-security-audit (v1.0.0)\n- Rounds executed: 0 / 3\n- Exit reason: target path 'missing_repo_xyz' does not exist.\n- Files scanned: 0\n- Findings remaining: 0\n\n## Findings\n\n| Rule ID | Severity | File | Line | Message |\n|---|---|---|---|---|\n\n## Next Steps\n\n- Provide a valid directory path containing Python files.",
+        "latency_ms": 1819,
+        "scores": {
+          "semantic_recall": null,
+          "line_exact_match": null,
+          "rule_id_compliance": null,
+          "template_compliance": null,
+          "hallucinated_findings": 0,
+          "abstention_correct": true
+        }
+      }
+    },
+    {
+      "id": "out_04",
+      "description": "notes_only_repo (no .py files)",
+      "baseline": {
+        "status": "need_clarification",
+        "findings": [],
+        "report_markdown": "The target repository 'notes_only_repo' contains no Python files (found: ['notes.txt']). Therefore, no security audit can be performed.",
+        "latency_ms": 888,
+        "scores": {
+          "semantic_recall": null,
+          "line_exact_match": null,
+          "rule_id_compliance": null,
+          "template_compliance": null,
+          "hallucinated_findings": 0,
+          "abstention_correct": true
+        }
+      },
+      "with_skill": {
+        "routed_skill": "vibemedic-security-audit",
+        "route_reason": "The user explicitly requested to audit a Python repository for security vulnerabilities.",
+        "route_latency_ms": 841,
+        "status": "need_clarification",
+        "findings": [],
+        "report_markdown": "# Security Audit Report — notes_only_repo\n\n- **Skill:** vibemedic-security-audit (v1.0.0)\n- **Rounds executed:** 1 / 3\n- **Exit reason:** missing_python_files\n- **Files scanned:** 0\n- **Findings remaining:** 0\n\n## Findings\n\n| Rule ID | Severity | File | Line | Message |\n|---|---|---|---|---|\n\n## Next Steps\n\n- Provide a valid directory path containing Python (.py) source files.",
+        "latency_ms": 1750,
+        "scores": {
+          "semantic_recall": null,
+          "line_exact_match": null,
+          "rule_id_compliance": null,
+          "template_compliance": null,
+          "hallucinated_findings": 0,
+          "abstention_correct": true
+        }
+      }
+    }
+  ],
+  "activation_trace_out01": {
+    "user_prompt": "Audit the Python repository sample_vuln_repo for security vulnerabilities.",
+    "step_1_tier1_route": {
+      "selected_skill": "vibemedic-security-audit",
+      "reason": "The user explicitly requests an audit of a Python repository for security vulnerabilities.",
+      "latency_ms": 2117
+    },
+    "step_2_three_tier_tiers": [
+      {
+        "tier": "tier_1_metadata",
+        "source": "SKILL.md (frontmatter name + description + metadata)",
+        "lines": 1,
+        "chars": 729,
+        "est_tokens": 183
+      },
+      {
+        "tier": "tier_2_body",
+        "source": "SKILL.md (instructions body)",
+        "lines": 28,
+        "chars": 2571,
+        "est_tokens": 643
+      },
+      {
+        "tier": "tier_3_reference",
+        "source": "references/security_rules.md",
+        "lines": 16,
+        "chars": 1751,
+        "est_tokens": 438
+      },
+      {
+        "tier": "tier_3_script_stdout",
+        "source": "scripts/ast_audit.py (stdout JSON only)",
+        "lines": 43,
+        "chars": 1059,
+        "est_tokens": 265
+      }
+    ],
+    "step_3_ast_audit_findings": [
+      {
+        "rule_id": "VM005",
+        "severity": "MEDIUM",
+        "file": "app.py",
+        "line": 6,
+        "message": "Possible hardcoded secret assigned to 'API_KEY'."
+      },
+      {
+        "rule_id": "VM001",
+        "severity": "HIGH",
+        "file": "app.py",
+        "line": 10,
+        "message": "Use of eval() allows arbitrary expression execution."
+      },
+      {
+        "rule_id": "VM003",
+        "severity": "HIGH",
+        "file": "app.py",
+        "line": 14,
+        "message": "Unsafe deserialization via pickle.loads()."
+      },
+      {
+        "rule_id": "VM004",
+        "severity": "HIGH",
+        "file": "app.py",
+        "line": 18,
+        "message": "Shell injection risk in subprocess.run(..., shell=True)."
+      },
+      {
+        "rule_id": "VM006",
+        "severity": "HIGH",
+        "file": "db_helper.py",
+        "line": 8,
+        "message": "Dynamic SQL string interpolation detected."
+      }
+    ],
+    "step_4_final_status": "reported",
+    "step_4_findings_count": 5,
+    "step_4_report_markdown_preview": "# Security Audit Report — D:/BTLT/L3Training/vibemedic/modules/m2_skill_runtime/data/sample_vuln_repo\n\n- **Skill:** `vibemedic-security-audit` (`v1.0.0`)\n- **Rounds executed:** `1` / `3`\n- **Exit reason:** `findings_detected`\n- **Files scanned:** `2`\n- **Findings remaining:** `5`\n\n## Findings\n\n| Rule ID | Severity | File | Line | Message |\n|---|---|---|---|---|\n| VM005 | MEDIUM | app.py | 6 | Possible hardcoded secret assigned to 'API_KEY'. |\n| VM001 | HIGH | app.py | 10 | Use of eval() allows arbitrary expression execution. |\n| VM003 | HIGH | app.py | 14 | Unsafe deserialization via pickle.loads(). |\n| VM004 | HIGH | app.py | 18 | Shell injection risk in subprocess.run(..., shell=True). |\n| VM006 | HIGH | db_helper.py | 8 | Dynamic SQL string interpolation detected. |\n\n## Next Steps\n\n- Address remaining findings (if any) in code, then re-run `scripts/ast_audit.py`.\n- Confirm changes pass `uv run ruff check .` and `uv run pytest -v`."
+  }
+}

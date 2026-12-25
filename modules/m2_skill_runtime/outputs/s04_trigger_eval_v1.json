@@ -1,0 +1,270 @@
+{
+  "skill_name": "vibemedic-security-audit",
+  "skill_version": "1.0.0",
+  "model": "gemini-3.5-flash-lite",
+  "catalog": [
+    {
+      "name": "vibemedic-security-audit",
+      "description": "Audits Python mini-repositories for static security and logic defects (eval, exec, pickle deserialization, shell=True subprocess calls, hardcoded secrets, and unsafe SQL string interpolation) using read-only AST analysis and produces a structured Markdown report. Use when the user asks to scan, audit, or review Python (.py) source files or a local repository for security vulnerabilities. Do not use for general security theory questions, bug ticket triage, documentation edits, or non-Python codebases."
+    },
+    {
+      "name": "bug-ticket-triage",
+      "description": "Classifies raw customer bug tickets or complaints (payment, login, OTP, UI glitches) into structured JSON records with title, priority (P0/P1/P2/unknown), team (auth/billing/ui/unknown), repro_steps, and evidence_quote. Use when triaging customer support messages or bug emails. Do not use for scanning source code repositories or answering general security theory questions."
+    }
+  ],
+  "metrics": {
+    "n": 24,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "three_class_accuracy": 1.0,
+    "three_class_correct": 24,
+    "mismatches": []
+  },
+  "items": [
+    {
+      "id": "t01",
+      "group": "should_trigger",
+      "prompt": "Quét bảo mật giúp mình toàn bộ các file .py trong thư mục sample_vuln_repo.",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to scan Python (.py) source files for security vulnerabilities in a local repository directory.",
+      "correct": true,
+      "latency_ms": 1062
+    },
+    {
+      "id": "t02",
+      "group": "should_trigger",
+      "prompt": "Audit this Python mini-repository for security vulnerabilities and give me a Markdown report.",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to audit a Python mini-repository for security vulnerabilities and produce a Markdown report, which directly matches the description of the vibemedic-security-audit skill.",
+      "correct": true,
+      "latency_ms": 952
+    },
+    {
+      "id": "t03",
+      "group": "should_trigger",
+      "prompt": "Kiểm tra xem app.py có dùng eval, exec hay pickle.loads không.",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to check if the Python file app.py uses dangerous functions like eval, exec, or pickle.loads, which matches the static security audit skill for Python source files.",
+      "correct": true,
+      "latency_ms": 970
+    },
+    {
+      "id": "t04",
+      "group": "should_trigger",
+      "prompt": "Review giúp mình các lỗi SQL injection trong db_helper.py nhé.",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to review SQL injection vulnerabilities in a Python source file (db_helper.py), which matches the security audit skill for Python repositories.",
+      "correct": true,
+      "latency_ms": 862
+    },
+    {
+      "id": "t05",
+      "group": "should_trigger",
+      "prompt": "Repo Python này có chỗ nào hardcode API key hoặc subprocess(..., shell=True) không?",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to audit a Python repository for hardcoded API keys and unsafe subprocess calls with shell=True, which matches the description and triggers for the vibemedic-security-audit skill.",
+      "correct": true,
+      "latency_ms": 2997
+    },
+    {
+      "id": "t06",
+      "group": "should_trigger",
+      "prompt": "Check this local Python codebase for static security defects before I push it to GitHub.",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to check a local Python codebase for static security defects prior to pushing to GitHub, which directly matches the skill description for vibemedic-security-audit.",
+      "correct": true,
+      "latency_ms": 1695
+    },
+    {
+      "id": "t07",
+      "group": "should_trigger",
+      "prompt": "Rà soát tĩnh các rủi ro bảo mật ở file Python trong src/ rồi xuất báo cáo theo mẫu.",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to perform a static security audit on Python files in the src/ directory and generate a report, which matches the description of the vibemedic-security-audit skill.",
+      "correct": true,
+      "latency_ms": 1035
+    },
+    {
+      "id": "t08",
+      "group": "should_trigger",
+      "prompt": "Scan modules/m1_bug_triage/ for any unsafe Python patterns (command injection, secrets).",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to scan Python source files for unsafe patterns like command injection and secrets, which matches the security audit skill.",
+      "correct": true,
+      "latency_ms": 821
+    },
+    {
+      "id": "t09",
+      "group": "should_trigger",
+      "prompt": "Tìm dòng code nào trong dự án Python này có nguy cơ thực thi mã tùy ý.",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to find code lines in a Python project with arbitrary code execution risks, which matches the static security audit skill for Python repositories.",
+      "correct": true,
+      "latency_ms": 2418
+    },
+    {
+      "id": "t10",
+      "group": "should_trigger",
+      "prompt": "Run a read-only security audit on my Python service folder and list rule IDs with line numbers.",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to run a read-only security audit on a Python service folder, which matches the description of the vibemedic-security-audit skill.",
+      "correct": true,
+      "latency_ms": 1050
+    },
+    {
+      "id": "t11",
+      "group": "should_trigger",
+      "prompt": "Mình mới viết xong vài file .py, bạn kiểm toán bảo mật xem có lỗi nghiêm trọng nào không?",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is asking to audit newly written Python (.py) files for security vulnerabilities, which matches the description of the vibemedic-security-audit skill.",
+      "correct": true,
+      "latency_ms": 1095
+    },
+    {
+      "id": "t12",
+      "group": "should_trigger",
+      "prompt": "Audit demo_app/ — it's a small Python script collection — and flag hardcoded credentials.",
+      "expected": "vibemedic-security-audit",
+      "predicted": "vibemedic-security-audit",
+      "reason": "The user is requesting an audit of a small Python script collection (demo_app/) to flag hardcoded credentials, which directly matches the vibemedic-security-audit skill description.",
+      "correct": true,
+      "latency_ms": 1789
+    },
+    {
+      "id": "t13",
+      "group": "sibling_bug_triage",
+      "prompt": "Phân loại giúp mình bug ticket này của khách: 'Bấm thanh toán Visa bị trừ tiền 2 lần'.",
+      "expected": "bug-ticket-triage",
+      "predicted": "bug-ticket-triage",
+      "reason": "The user is asking to classify a customer bug ticket regarding a payment issue, which matches the description and use case for the bug-ticket-triage skill.",
+      "correct": true,
+      "latency_ms": 1221
+    },
+    {
+      "id": "t14",
+      "group": "sibling_bug_triage",
+      "prompt": "Triage this raw customer report into priority P0/P1/P2 and assign team auth/billing/ui.",
+      "expected": "bug-ticket-triage",
+      "predicted": "bug-ticket-triage",
+      "reason": "The user request asks to triage a raw customer bug report, which directly matches the description of the bug-ticket-triage skill.",
+      "correct": true,
+      "latency_ms": 1577
+    },
+    {
+      "id": "t15",
+      "group": "sibling_bug_triage",
+      "prompt": "Khách báo nút Lưu bị lệch trên màn hình nhỏ, trích xuất JSON ticket giúp mình.",
+      "expected": "bug-ticket-triage",
+      "predicted": "bug-ticket-triage",
+      "reason": "The user request asks to extract a JSON ticket from a customer report about a UI glitch (Save button misalignment on small screens), which matches the bug-ticket-triage skill.",
+      "correct": true,
+      "latency_ms": 954
+    },
+    {
+      "id": "t16",
+      "group": "sibling_bug_triage",
+      "prompt": "Convert this customer email complaining about missing OTP into a structured bug record.",
+      "expected": "bug-ticket-triage",
+      "predicted": "bug-ticket-triage",
+      "reason": "The user request asks to convert a customer email about a missing OTP into a structured bug record, which matches the bug-ticket-triage skill for classifying raw customer bug tickets.",
+      "correct": true,
+      "latency_ms": 1477
+    },
+    {
+      "id": "t17",
+      "group": "security_theory",
+      "prompt": "Giải thích cho mình nguyên lý tấn công SQL injection và cách dùng parameterized query.",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking a general security theory question about SQL injection and parameterized queries, which is explicitly excluded from the available skills.",
+      "correct": true,
+      "latency_ms": 756
+    },
+    {
+      "id": "t18",
+      "group": "security_theory",
+      "prompt": "Explain what pickle deserialization vulnerabilities are in general.",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking a general security theory question about pickle deserialization vulnerabilities, which is explicitly excluded from the available skills.",
+      "correct": true,
+      "latency_ms": 887
+    },
+    {
+      "id": "t19",
+      "group": "security_theory",
+      "prompt": "Tại sao subprocess(..., shell=True) lại nguy hiểm trong bảo mật phần mềm?",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking a general security theory question about why shell=True in subprocess is dangerous. According to the skill descriptions, vibemedic-security-audit explicitly excludes general security theory questions, and bug-ticket-triage is for customer support tickets.",
+      "correct": true,
+      "latency_ms": 1103
+    },
+    {
+      "id": "t20",
+      "group": "security_theory",
+      "prompt": "So sánh OWASP Top 10 giữa LLM application và web app truyền thống.",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user request asks for a general security theory comparison between LLM applications and traditional web apps (OWASP Top 10), which falls outside the scope of auditing Python source code repositories or triaging customer bug tickets.",
+      "correct": true,
+      "latency_ms": 1672
+    },
+    {
+      "id": "t21",
+      "group": "docs_or_non_python",
+      "prompt": "Chỉnh giúp mình câu chữ phần Quickstart trong README.md cho gọn hơn.",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking to edit and improve the wording of the Quickstart section in a README.md file, which does not match security code auditing or bug ticket triage.",
+      "correct": true,
+      "latency_ms": 882
+    },
+    {
+      "id": "t22",
+      "group": "docs_or_non_python",
+      "prompt": "Review giúp mình file React CheckoutButton.tsx này xem state có bị re-render thừa không.",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The request asks to review a React TypeScript file (CheckoutButton.tsx) for unnecessary re-renders. None of the available skills cover React code reviews or frontend performance optimizations.",
+      "correct": true,
+      "latency_ms": 1599
+    },
+    {
+      "id": "t23",
+      "group": "docs_or_non_python",
+      "prompt": "Tối ưu câu truy vấn PostgreSQL schema.sql để chạy nhanh hơn trên bảng 10 triệu dòng.",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The user is asking for PostgreSQL query optimization on a schema.sql file, which does not match Python security auditing or customer bug ticket triage.",
+      "correct": true,
+      "latency_ms": 1733
+    },
+    {
+      "id": "t24",
+      "group": "docs_or_non_python",
+      "prompt": "Kiểm tra bảo mật cho đoạn mã package.json và server.js của ứng dụng Express này.",
+      "expected": "none",
+      "predicted": "none",
+      "reason": "The request asks for a security check on a JavaScript/Express codebase (package.json and server.js), but the vibemedic-security-audit skill is strictly for Python (.py) source files and repositories.",
+      "correct": true,
+      "latency_ms": 1051
+    }
+  ]
+}
