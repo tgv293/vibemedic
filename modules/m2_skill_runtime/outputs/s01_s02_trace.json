@@ -1,0 +1,93 @@
+{
+  "validation": {
+    "name": "vibemedic-security-audit",
+    "description_length": 505,
+    "skill_md_lines": 40,
+    "references_max_depth": 1,
+    "metadata": {
+      "owner": "tgv293",
+      "version": "1.0.0",
+      "deprecation_policy": "Minor revisions bump semver; superseded versions remain noted in CHANGELOG.md for 30 days."
+    },
+    "valid": true,
+    "errors": []
+  },
+  "three_tier_trace": {
+    "skill_name": "vibemedic-security-audit",
+    "tiers": [
+      {
+        "tier": "tier_1_metadata",
+        "source": "SKILL.md (frontmatter name + description + metadata)",
+        "lines": 1,
+        "chars": 729,
+        "est_tokens": 183
+      },
+      {
+        "tier": "tier_2_body",
+        "source": "SKILL.md (instructions body)",
+        "lines": 28,
+        "chars": 2571,
+        "est_tokens": 643
+      },
+      {
+        "tier": "tier_3_reference",
+        "source": "references/security_rules.md",
+        "lines": 16,
+        "chars": 1751,
+        "est_tokens": 438
+      },
+      {
+        "tier": "tier_3_script_stdout",
+        "source": "scripts/ast_audit.py (stdout JSON only)",
+        "lines": 43,
+        "chars": 1059,
+        "est_tokens": 265
+      }
+    ],
+    "total_est_tokens": 1529,
+    "script_exit_code": 0,
+    "script_report": {
+      "is_error": false,
+      "target": "D:/BTLT/L3Training/vibemedic/modules/m2_skill_runtime/data/sample_vuln_repo",
+      "files_scanned": 2,
+      "finding_count": 5,
+      "findings": [
+        {
+          "rule_id": "VM005",
+          "severity": "MEDIUM",
+          "file": "app.py",
+          "line": 6,
+          "message": "Possible hardcoded secret assigned to 'API_KEY'."
+        },
+        {
+          "rule_id": "VM001",
+          "severity": "HIGH",
+          "file": "app.py",
+          "line": 10,
+          "message": "Use of eval() allows arbitrary expression execution."
+        },
+        {
+          "rule_id": "VM003",
+          "severity": "HIGH",
+          "file": "app.py",
+          "line": 14,
+          "message": "Unsafe deserialization via pickle.loads()."
+        },
+        {
+          "rule_id": "VM004",
+          "severity": "HIGH",
+          "file": "app.py",
+          "line": 18,
+          "message": "Shell injection risk in subprocess.run(..., shell=True)."
+        },
+        {
+          "rule_id": "VM006",
+          "severity": "HIGH",
+          "file": "db_helper.py",
+          "line": 8,
+          "message": "Dynamic SQL string interpolation detected."
+        }
+      ]
+    }
+  }
+}

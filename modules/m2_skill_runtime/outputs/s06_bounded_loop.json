@@ -1,0 +1,55 @@
+{
+  "max_rounds": 3,
+  "rounds_executed": 3,
+  "exit_reason": "max_rounds_reached",
+  "rounds": [
+    {
+      "round": 1,
+      "finding_count": 5,
+      "rule_ids": [
+        "VM001",
+        "VM003",
+        "VM004",
+        "VM005",
+        "VM006"
+      ],
+      "action": "patched VM001 (ast.literal_eval) and VM006 (parameterized SQL)"
+    },
+    {
+      "round": 2,
+      "finding_count": 3,
+      "rule_ids": [
+        "VM003",
+        "VM004",
+        "VM005"
+      ],
+      "action": "patched VM004 (shell=False argument list)"
+    },
+    {
+      "round": 3,
+      "finding_count": 2,
+      "rule_ids": [
+        "VM003",
+        "VM005"
+      ],
+      "action": "cap reached: stop and report remaining findings to human reviewer"
+    }
+  ],
+  "final_finding_count": 2,
+  "remaining_findings": [
+    {
+      "rule_id": "VM005",
+      "severity": "MEDIUM",
+      "file": "app.py",
+      "line": 7,
+      "message": "Possible hardcoded secret assigned to 'API_KEY'."
+    },
+    {
+      "rule_id": "VM003",
+      "severity": "HIGH",
+      "file": "app.py",
+      "line": 15,
+      "message": "Unsafe deserialization via pickle.loads()."
+    }
+  ]
+}

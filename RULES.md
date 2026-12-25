@@ -27,6 +27,7 @@
 - Mọi vòng lặp agent, retry và gọi tool đều phải có **giới hạn cứng** (max turns, timeout, token/cost budget, backoff).
 - Không tự thực thi hành động phá hủy/không thể hoàn tác nếu chưa có người duyệt.
 - Khi gọi tool trên Gemini, luôn tắt auto function calling (`AutomaticFunctionCallingConfig(disable=True)`) để host kiểm soát validation và quyền trước khi thực thi.
+- **Human-in-the-loop:** tuyệt đối không tự bấm Submit/Gửi/Publish trên trình duyệt, không tự gọi API tốn quota và không tự `git push`/mở PR khi chưa có lệnh xác nhận trực tiếp từ người dùng.
 
 ## 5. Quy trình làm việc "Vừa học vừa làm"
 - Đi đúng từng checkpoint của lộ trình L2c → L3a (`P01` → `P02` → ...).
