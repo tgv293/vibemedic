@@ -19,7 +19,6 @@ Mini app chạy thật end-to-end 6 bước: **Nhận ticket thô → Sanitize &
 | **P02 · Few-shot examples & Holdout** | 12 holdout cố định + 36-call Effort Sweep: Exact Match **`66.7% → 100.0%` (`+33.3%`)**, `abstention_rate = 25.0%` (khớp GT) | [docs/checkpoints/P02.md](docs/checkpoints/P02.md) |
 | **P03 · Prompt robustness** | 8 ca Direct/Indirect Injection (**`8/8 SAFE`**), 3 lớp phòng thủ code + test Compromised LLM & Bounded Retry | [docs/checkpoints/P03.md](docs/checkpoints/P03.md) |
 | **DoD G1 · Prompting Checklist** | Nghiệm thu **`10/10 PASS`** kèm bằng chứng file/hàm/dòng code | [docs/checkpoints/M1_DOD_CHECKLIST.md](docs/checkpoints/M1_DOD_CHECKLIST.md) |
-| **Study Notes (Tự học & phản biện)** | Lý thuyết → Code thật, bài học thực chiến & câu hỏi tự vấn 1:1 | [P01](docs/study_notes/P01_learnings.md) · [P02](docs/study_notes/P02_learnings.md) · [P03](docs/study_notes/P03_learnings.md) |
 
 ---
 
@@ -53,8 +52,7 @@ vibemedic/
 ├── config.yaml                  # Pin tên model, embedding & giới hạn RPM/RPD
 ├── pyproject.toml / uv.lock
 ├── docs/
-│   ├── checkpoints/             # P01.md, P02.md, P03.md, M1_DOD_CHECKLIST.md
-│   └── study_notes/             # P01_learnings.md → P03_learnings.md
+│   └── checkpoints/             # P01.md, P02.md, P03.md, M1_DOD_CHECKLIST.md
 ├── modules/
 │   └── m1_bug_triage/
 │       ├── prompts/             # triage_v1_zeroshot, triage_v2_fewshot, triage_v3_robust (.j2)
