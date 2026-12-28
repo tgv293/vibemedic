@@ -1,0 +1,9 @@
+{
+  "default_decision": "deny",
+  "tools": {
+    "search_issues": "allow",
+    "get_issue": "allow",
+    "update_issue_status": "ask",
+    "delete_issue": "deny"
+  }
+}
