@@ -32,3 +32,6 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local Antigravity skill junction (source of truth stays at skills/)
+.agents/
