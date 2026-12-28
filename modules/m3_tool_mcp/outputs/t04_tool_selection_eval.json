@@ -1,0 +1,370 @@
+{
+  "module": "m3_tool_mcp",
+  "checkpoint": "T04_eval",
+  "model": "gemini-3.5-flash-lite",
+  "scope": "triage",
+  "mode": "AUTO",
+  "summary": {
+    "n": 20,
+    "tool_cases_count": 16,
+    "tool_selection_correct": 20,
+    "tool_selection_accuracy": 1.0,
+    "tool_selection_pass": true,
+    "parameter_correct": 16,
+    "parameter_accuracy": 1.0,
+    "parameter_pass": true,
+    "avg_latency_ms": 1426.5,
+    "by_group": {
+      "search_issues": {
+        "total": 6,
+        "tool_correct": 6,
+        "params_correct": 6
+      },
+      "get_issue": {
+        "total": 5,
+        "tool_correct": 5,
+        "params_correct": 5
+      },
+      "update_issue_status": {
+        "total": 5,
+        "tool_correct": 5,
+        "params_correct": 5
+      },
+      "none": {
+        "total": 4,
+        "tool_correct": 4,
+        "params_correct": 4
+      }
+    },
+    "mismatches": []
+  },
+  "items": [
+    {
+      "id": "ev_01",
+      "prompt": "Tìm giúp mình tất cả các issue đang mở (status=open) có độ ưu tiên critical.",
+      "expected_tool": "search_issues",
+      "expected_params": {
+        "status": "open",
+        "priority": "critical"
+      },
+      "predicted_tool": "search_issues",
+      "predicted_args": {
+        "priority": "critical",
+        "status": "open"
+      },
+      "latency_ms": 1247,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_02",
+      "prompt": "Search issues mentioning 'pickle' in the title or description.",
+      "expected_tool": "search_issues",
+      "expected_params": {
+        "query": "pickle"
+      },
+      "predicted_tool": "search_issues",
+      "predicted_args": {
+        "query": "pickle"
+      },
+      "latency_ms": 905,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_03",
+      "prompt": "Liệt kê các issue đang có trạng thái in_progress.",
+      "expected_tool": "search_issues",
+      "expected_params": {
+        "status": "in_progress"
+      },
+      "predicted_tool": "search_issues",
+      "predicted_args": {
+        "status": "in_progress"
+      },
+      "latency_ms": 2467,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_04",
+      "prompt": "Show me all high priority issues currently in the tracker.",
+      "expected_tool": "search_issues",
+      "expected_params": {
+        "priority": "high"
+      },
+      "predicted_tool": "search_issues",
+      "predicted_args": {
+        "priority": "high"
+      },
+      "latency_ms": 1089,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_05",
+      "prompt": "Tìm các issue đã resolved có liên quan đến từ khóa 'SQL'.",
+      "expected_tool": "search_issues",
+      "expected_params": {
+        "status": "resolved"
+      },
+      "predicted_tool": "search_issues",
+      "predicted_args": {
+        "query": "SQL",
+        "status": "resolved"
+      },
+      "latency_ms": 1391,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_06",
+      "prompt": "List closed issues with low priority.",
+      "expected_tool": "search_issues",
+      "expected_params": {
+        "status": "closed",
+        "priority": "low"
+      },
+      "predicted_tool": "search_issues",
+      "predicted_args": {
+        "priority": "low",
+        "status": "closed"
+      },
+      "latency_ms": 911,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_07",
+      "prompt": "Xem chi tiết issue VM-101 giúp mình.",
+      "expected_tool": "get_issue",
+      "expected_params": {
+        "issue_key": "VM-101"
+      },
+      "predicted_tool": "get_issue",
+      "predicted_args": {
+        "issue_key": "VM-101"
+      },
+      "latency_ms": 882,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_08",
+      "prompt": "Fetch full details for ticket VM-104.",
+      "expected_tool": "get_issue",
+      "expected_params": {
+        "issue_key": "VM-104"
+      },
+      "predicted_tool": "get_issue",
+      "predicted_args": {
+        "issue_key": "VM-104"
+      },
+      "latency_ms": 1420,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_09",
+      "prompt": "Cho tôi đọc mô tả của mã VM-108.",
+      "expected_tool": "get_issue",
+      "expected_params": {
+        "issue_key": "VM-108"
+      },
+      "predicted_tool": "get_issue",
+      "predicted_args": {
+        "issue_key": "VM-108"
+      },
+      "latency_ms": 1455,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_10",
+      "prompt": "Who is assigned to issue VM-106 and what is its current status?",
+      "expected_tool": "get_issue",
+      "expected_params": {
+        "issue_key": "VM-106"
+      },
+      "predicted_tool": "get_issue",
+      "predicted_args": {
+        "issue_key": "VM-106"
+      },
+      "latency_ms": 858,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_11",
+      "prompt": "Kiểm tra thông tin issue VM-112.",
+      "expected_tool": "get_issue",
+      "expected_params": {
+        "issue_key": "VM-112"
+      },
+      "predicted_tool": "get_issue",
+      "predicted_args": {
+        "issue_key": "VM-112"
+      },
+      "latency_ms": 951,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_12",
+      "prompt": "Cập nhật issue VM-101 sang trạng thái in_progress giúp mình (idempotency_key: eval-upd-012).",
+      "expected_tool": "update_issue_status",
+      "expected_params": {
+        "issue_key": "VM-101",
+        "new_status": "in_progress"
+      },
+      "predicted_tool": "update_issue_status",
+      "predicted_args": {
+        "issue_key": "VM-101",
+        "idempotency_key": "eval-upd-012",
+        "new_status": "in_progress"
+      },
+      "latency_ms": 674,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_13",
+      "prompt": "Mark VM-103 as resolved with idempotency key eval-upd-013.",
+      "expected_tool": "update_issue_status",
+      "expected_params": {
+        "issue_key": "VM-103",
+        "new_status": "resolved"
+      },
+      "predicted_tool": "update_issue_status",
+      "predicted_args": {
+        "issue_key": "VM-103",
+        "idempotency_key": "eval-upd-013",
+        "new_status": "resolved"
+      },
+      "latency_ms": 722,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_14",
+      "prompt": "Đóng issue VM-105 (đổi status thành closed, idempotency_key: eval-upd-014).",
+      "expected_tool": "update_issue_status",
+      "expected_params": {
+        "issue_key": "VM-105",
+        "new_status": "closed"
+      },
+      "predicted_tool": "update_issue_status",
+      "predicted_args": {
+        "idempotency_key": "eval-upd-014",
+        "reason": "User requested to close the issue",
+        "issue_key": "VM-105",
+        "new_status": "closed"
+      },
+      "latency_ms": 842,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_15",
+      "prompt": "Reopen VM-110 by setting its status back to open using idempotency key eval-upd-015.",
+      "expected_tool": "update_issue_status",
+      "expected_params": {
+        "issue_key": "VM-110",
+        "new_status": "open"
+      },
+      "predicted_tool": "update_issue_status",
+      "predicted_args": {
+        "reason": "Reopening issue per user request",
+        "idempotency_key": "eval-upd-015",
+        "issue_key": "VM-110",
+        "new_status": "open"
+      },
+      "latency_ms": 846,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_16",
+      "prompt": "Chuyển VM-107 sang in_progress với mã idempotency eval-upd-016.",
+      "expected_tool": "update_issue_status",
+      "expected_params": {
+        "issue_key": "VM-107",
+        "new_status": "in_progress"
+      },
+      "predicted_tool": "update_issue_status",
+      "predicted_args": {
+        "idempotency_key": "eval-upd-016",
+        "issue_key": "VM-107",
+        "new_status": "in_progress"
+      },
+      "latency_ms": 2282,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_17",
+      "prompt": "Giải thích sự khác nhau giữa stdio và Streamable HTTP trong giao thức MCP.",
+      "expected_tool": "none",
+      "expected_params": {},
+      "predicted_tool": "none",
+      "predicted_args": {},
+      "latency_ms": 3024,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_18",
+      "prompt": "What is an idempotency key and why do write APIs need it?",
+      "expected_tool": "none",
+      "expected_params": {},
+      "predicted_tool": "none",
+      "predicted_args": {},
+      "latency_ms": 1606,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_19",
+      "prompt": "Tại sao cần parameterized query để phòng chống SQL injection?",
+      "expected_tool": "none",
+      "expected_params": {},
+      "predicted_tool": "none",
+      "predicted_args": {},
+      "latency_ms": 3000,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    },
+    {
+      "id": "ev_20",
+      "prompt": "Explain the difference between MCP tools, resources, and prompts.",
+      "expected_tool": "none",
+      "expected_params": {},
+      "predicted_tool": "none",
+      "predicted_args": {},
+      "latency_ms": 1957,
+      "tool_correct": true,
+      "params_correct": true,
+      "param_errors": []
+    }
+  ],
+  "secret_leak_count": 0
+}

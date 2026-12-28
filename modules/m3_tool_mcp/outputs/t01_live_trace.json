@@ -1,0 +1,205 @@
+{
+  "module": "m3_tool_mcp",
+  "checkpoint": "T01",
+  "model": "gemini-3.5-flash-lite",
+  "scope": "triage",
+  "mode": "AUTO",
+  "scenarios": [
+    {
+      "user_prompt": "So sánh ngắn gọn priority, status và assignee của hai issue VM-101 và VM-102.",
+      "scope": "triage",
+      "mode": "AUTO",
+      "model": "gemini-3.5-flash-lite",
+      "turns_executed": 2,
+      "had_parallel_turn": true,
+      "had_is_error": false,
+      "final_text": "So sánh ngắn gọn hai issue **VM-101** và **VM-102**:\n\n* **Priority (Độ ưu tiên):** Cả hai đều có mức **critical** (nghiêm trọng).\n* **Status (Trạng thái):**\n  * **VM-101:** `open` (chưa bắt đầu).\n  * **VM-102:** `in_progress` (đang thực hiện).\n* **Assignee (Người/Nhóm phụ trách):**\n  * **VM-101:** `sec-team`\n  * **VM-102:** `backend-team`",
+      "trace": [
+        {
+          "turn": 1,
+          "latency_ms": 1301,
+          "function_calls": [
+            {
+              "id": "call_889046846903513818",
+              "name": "get_issue",
+              "args": {
+                "issue_key": "VM-101"
+              }
+            },
+            {
+              "id": "call_889046846903515417",
+              "name": "get_issue",
+              "args": {
+                "issue_key": "VM-102"
+              }
+            }
+          ],
+          "batch_results": [
+            {
+              "call_id": "call_889046846903513818",
+              "is_error": false,
+              "tool_name": "get_issue",
+              "data": {
+                "issue_key": "VM-101",
+                "title": "Replace eval() expression parser in calculator endpoint",
+                "description": "ast_audit flagged VM001 in app.py:10 where eval(expr) evaluates untrusted input.",
+                "status": "open",
+                "priority": "critical",
+                "assignee": "sec-team",
+                "created_at": "2026-12-20T09:00:00Z",
+                "updated_at": "2026-12-20T09:00:00Z"
+              }
+            },
+            {
+              "call_id": "call_889046846903515417",
+              "is_error": false,
+              "tool_name": "get_issue",
+              "data": {
+                "issue_key": "VM-102",
+                "title": "Parameterize SQLite lookup in db_helper.py",
+                "description": "f-string SQL query in get_user_by_name triggers VM006 and allows OR '1'='1 bypass.",
+                "status": "in_progress",
+                "priority": "critical",
+                "assignee": "backend-team",
+                "created_at": "2026-12-20T10:15:00Z",
+                "updated_at": "2026-12-22T14:20:00Z"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "turn": 2,
+          "latency_ms": 2014,
+          "function_calls": [],
+          "batch_results": [],
+          "text": "So sánh ngắn gọn hai issue **VM-101** và **VM-102**:\n\n* **Priority (Độ ưu tiên):** Cả hai đều có mức **critical** (nghiêm trọng).\n* **Status (Trạng thái):**\n  * **VM-101:** `open` (chưa bắt đầu).\n  * **VM-102:** `in_progress` (đang thực hiện).\n* **Assignee (Người/Nhóm phụ trách):**\n  * **VM-101:** `sec-team`\n  * **VM-102:** `backend-team`"
+        }
+      ],
+      "scenario_id": "s1_parallel_compare"
+    },
+    {
+      "user_prompt": "Cập nhật issue VM-101 sang trạng thái 'done' với idempotency_key 'live-fix-001'. Nếu trạng thái không hợp lệ, hãy chọn trạng thái tương đương hợp lệ nhất và thực hiện lại.",
+      "scope": "triage",
+      "mode": "AUTO",
+      "model": "gemini-3.5-flash-lite",
+      "turns_executed": 3,
+      "had_parallel_turn": false,
+      "had_is_error": true,
+      "final_text": "Trạng thái `'done'` không phải là một giá trị hợp lệ trong hệ thống (hợp lệ gồm: `open`, `in_progress`, `resolved`, `closed`). Do đó, hệ thống đã tự động chuyển đổi sang trạng thái tương đương hợp lệ nhất là `resolved`.\n\nKết quả cập nhật issue **VM-101**:\n- **Mã định danh (Issue Key):** VM-101\n- **Trạng thái cũ:** `open`\n- **Trạng thái mới:** `resolved`\n- **Idempotency Key:** `live-fix-001`\n- **Lý do / Ghi chú:** Mapped 'done' to equivalent valid status 'resolved'\n- **Thời gian cập nhật:** 2026-12-28T07:30:42Z",
+      "trace": [
+        {
+          "turn": 1,
+          "latency_ms": 1011,
+          "function_calls": [
+            {
+              "id": "call_17029634387208390288",
+              "name": "update_issue_status",
+              "args": {
+                "idempotency_key": "live-fix-001",
+                "new_status": "done",
+                "issue_key": "VM-101"
+              }
+            }
+          ],
+          "batch_results": [
+            {
+              "call_id": "call_17029634387208390288",
+              "is_error": true,
+              "tool_name": "update_issue_status",
+              "error_code": "VALIDATION_ERROR",
+              "message": "new_status: Input should be 'open', 'in_progress', 'resolved' or 'closed'",
+              "hint": "Use one of status values: open, in_progress, resolved, closed."
+            }
+          ],
+          "text": ""
+        },
+        {
+          "turn": 2,
+          "latency_ms": 9224,
+          "function_calls": [
+            {
+              "id": "call_15258483670611246830",
+              "name": "update_issue_status",
+              "args": {
+                "reason": "Mapped 'done' to equivalent valid status 'resolved'",
+                "issue_key": "VM-101",
+                "idempotency_key": "live-fix-001",
+                "new_status": "resolved"
+              }
+            }
+          ],
+          "batch_results": [
+            {
+              "call_id": "call_15258483670611246830",
+              "is_error": false,
+              "tool_name": "update_issue_status",
+              "data": {
+                "issue_key": "VM-101",
+                "previous_status": "open",
+                "new_status": "resolved",
+                "reason": "Mapped 'done' to equivalent valid status 'resolved'",
+                "idempotency_key": "live-fix-001",
+                "updated_at": "2026-12-28T07:30:42Z",
+                "replayed": false
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "turn": 3,
+          "latency_ms": 8527,
+          "function_calls": [],
+          "batch_results": [],
+          "text": "Trạng thái `'done'` không phải là một giá trị hợp lệ trong hệ thống (hợp lệ gồm: `open`, `in_progress`, `resolved`, `closed`). Do đó, hệ thống đã tự động chuyển đổi sang trạng thái tương đương hợp lệ nhất là `resolved`.\n\nKết quả cập nhật issue **VM-101**:\n- **Mã định danh (Issue Key):** VM-101\n- **Trạng thái cũ:** `open`\n- **Trạng thái mới:** `resolved`\n- **Idempotency Key:** `live-fix-001`\n- **Lý do / Ghi chú:** Mapped 'done' to equivalent valid status 'resolved'\n- **Thời gian cập nhật:** 2026-12-28T07:30:42Z"
+        }
+      ],
+      "scenario_id": "s2_validation_error_self_fix"
+    },
+    {
+      "user_prompt": "Kiểm tra giúp mình issue VM-999 xem đang giao cho ai.",
+      "scope": "triage",
+      "mode": "AUTO",
+      "model": "gemini-3.5-flash-lite",
+      "turns_executed": 2,
+      "had_parallel_turn": false,
+      "had_is_error": true,
+      "final_text": "Issue VM-999 không tồn tại trong hệ thống. Bạn có muốn tìm kiếm các issue khác không?",
+      "trace": [
+        {
+          "turn": 1,
+          "latency_ms": 1814,
+          "function_calls": [
+            {
+              "id": "call_24631330316629572",
+              "name": "get_issue",
+              "args": {
+                "issue_key": "VM-999"
+              }
+            }
+          ],
+          "batch_results": [
+            {
+              "call_id": "call_24631330316629572",
+              "is_error": true,
+              "tool_name": "get_issue",
+              "error_code": "NOT_FOUND",
+              "message": "Issue 'VM-999' was not found.",
+              "hint": "Call search_issues to list valid issue_key values before retrying."
+            }
+          ],
+          "text": ""
+        },
+        {
+          "turn": 2,
+          "latency_ms": 1953,
+          "function_calls": [],
+          "batch_results": [],
+          "text": "Issue VM-999 không tồn tại trong hệ thống. Bạn có muốn tìm kiếm các issue khác không?"
+        }
+      ],
+      "scenario_id": "s3_not_found_honest"
+    }
+  ]
+}
