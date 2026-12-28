@@ -22,6 +22,25 @@ Mini app chạy thật end-to-end 6 bước: **Nhận ticket thô → Sanitize &
 
 ---
 
+## Module 3: Tool Calling & MCP — `vibemedic-issues` (`modules/m3_tool_mcp/`)
+
+Connector quản lý issue trên SQLite chung (`vibemedic.db`, override qua `VIBEMEDIC_DB_PATH`) dùng SDK chính thức **`mcp 2.4.1` (`MCPServer`)**, tách biệt **model đề xuất** vs **Host/Server kiểm duyệt & thực thi** (`allow`/`ask`/`deny`, `host_confirmed` ngoài schema, secret redaction `[REDACTED]`).
+
+| Checkpoint / Tài liệu | Kết quả nổi bật | Chi tiết |
+|---|---|---|
+| **T01 · Tool schemas & live runner** | Strict Pydantic v2, parameterized SQL (`?`), `idempotency_key`, parallel batching, `AUTO`/`NONE` only | [docs/checkpoints/T01.md](docs/checkpoints/T01.md) |
+| **T02 · MCP architecture (`stdio`)** | `MCPServer("vibemedic-issues")`, đủ 3 primitives (`4` tools, `2` resources, `1` prompt), client `stdio` thật | [docs/checkpoints/T02.md](docs/checkpoints/T02.md) · [README](modules/m3_tool_mcp/README.md) |
+| **T03 · Permissions & Threat Model** | Fail-closed `default_decision: "deny"`, chặn `VM-108` indirect injection (`12→12`), `secret_leak_count=0` | [docs/checkpoints/T03.md](docs/checkpoints/T03.md) |
+| **DoD G3 · Tool Calling & MCP** | **`7/7 PASS`**, Eval 20 câu: **`20/20 (100%)`** tool, **`16/16 (100%)`** params | [docs/checkpoints/M3_DOD_CHECKLIST.md](docs/checkpoints/M3_DOD_CHECKLIST.md) |
+
+**Verify nhanh Module 3 (offline, sandbox DB tạm):**
+
+```powershell
+uv run python modules/m3_tool_mcp/scripts/verify_ui.py   # Mở http://127.0.0.1:8003
+```
+
+---
+
 ## Quickstart
 
 ```powershell
