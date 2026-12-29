@@ -12,7 +12,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent.parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from modules.m3_tool_mcp.redactor import DEFAULT_SECRET_ENV_VARS, redact_obj
+from modules.m3_tool_mcp.redactor import DEFAULT_SECRET_ENV_VARS, redact_text
 from modules.m4_agent.context import ContextBudgetManager
 from modules.m4_agent.eval_agent import (
     DATA_PATH,
@@ -42,6 +42,35 @@ SYSTEM_PROMPT = (
     "do not fabricate facts or retry denied actions; explain the result honestly.\n"
     "For missing issues like VM-999, explicitly state that it was not found / could not verify."
 )
+
+
+NUMERIC_METRIC_KEYS = frozenset(
+    {"total_tokens", "tokens_used", "tokens_in", "tokens_out", "secret_leak_count"}
+)
+
+
+def _redact_strings_only(obj: Any) -> Any:
+    """Redact credentials inside string values while preserving numeric metric fields."""
+    if isinstance(obj, str):
+        return redact_text(obj)
+    if isinstance(obj, dict):
+        return {k: _redact_strings_only(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_redact_strings_only(item) for item in obj]
+    return obj
+
+
+def _assert_numeric_metrics(obj: Any, path: str = "root") -> None:
+    """Fail fast if any token or leak-count metric was corrupted or redacted."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            full = f"{path}.{k}"
+            if k in NUMERIC_METRIC_KEYS and (isinstance(v, bool) or not isinstance(v, int)):
+                raise RuntimeError(f"Metric field '{full}' must be int, got {v!r}.")
+            _assert_numeric_metrics(v, full)
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            _assert_numeric_metrics(item, f"{path}[{idx}]")
 
 
 def _count_leaks(payload: dict[str, Any]) -> int:
@@ -129,7 +158,7 @@ def main() -> None:
 
     summary = run_eval_suite(tasks, _runner_factory, k_trials=3)
 
-    eval_payload = redact_obj(
+    eval_payload = _redact_strings_only(
         {
             "module": "m4_agent",
             "checkpoint": "A03",
@@ -139,11 +168,12 @@ def main() -> None:
         }
     )
     eval_payload["secret_leak_count"] = _count_leaks(eval_payload)
+    _assert_numeric_metrics(eval_payload, "a03_eval_pass_k")
     EVAL_OUTPUT_PATH.write_text(
         json.dumps(eval_payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    taxonomy_payload = redact_obj(
+    taxonomy_payload = _redact_strings_only(
         {
             "module": "m4_agent",
             "checkpoint": "A08",
@@ -156,6 +186,7 @@ def main() -> None:
         }
     )
     taxonomy_payload["secret_leak_count"] = _count_leaks(taxonomy_payload)
+    _assert_numeric_metrics(taxonomy_payload, "a08_traces_and_taxonomy")
     TRACE_OUTPUT_PATH.write_text(
         json.dumps(taxonomy_payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )

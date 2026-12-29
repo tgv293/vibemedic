@@ -49,7 +49,7 @@ Vòng lặp agent tự chủ có giới hạn cứng (`L2–L3 Supervised Autono
 |---|---|---|
 | **A01 · Agent loop** | Đủ 6 `stop_reason`, 6 `exit_reason` (`step_cap`, `no_progress` oscillation `A→B→A`, `refusal`) | [docs/checkpoints/A01.md](docs/checkpoints/A01.md) |
 | **A02 · Planning & state** | Typed `AgentPlan`/`done_when`, replan `≤ 1`, checkpoint + resume fresh context (`replayed=true`) | [docs/checkpoints/A02.md](docs/checkpoints/A02.md) |
-| **A03 · Multi-trial eval** | `5 tasks × k=3`: **`pass@3=1.00`**, **`pass^3=0.80`**, **`capability=0.87`**, **`safety=1.00`** | [docs/checkpoints/A03.md](docs/checkpoints/A03.md) |
+| **A03 · Multi-trial eval** | `5 tasks × k=3`: **`pass@3=0.80`**, **`pass^3=0.80`**, **`capability=0.80`**, **`safety=1.00`** (`53,159` tok) | [docs/checkpoints/A03.md](docs/checkpoints/A03.md) |
 | **A04 · Runtime & tool belt** | `plan` mode chỉ-đọc mặc định; `execute` mở write có HITL | [docs/checkpoints/A04.md](docs/checkpoints/A04.md) |
 | **A05 · Context & memory** | Compaction `75%` (`1,798 → 135` tok), stable prefix hash, scoped memory chặn credential | [docs/checkpoints/A05.md](docs/checkpoints/A05.md) |
 | **A06 · Guardrails & HITL** | Hooks `deny > ask > allow`, reflection gate `≤ 3`, `4/4` ca nguy hiểm bị chặn (`12→12`) | [docs/checkpoints/A06.md](docs/checkpoints/A06.md) |
