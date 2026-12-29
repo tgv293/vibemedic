@@ -41,6 +41,24 @@ uv run python modules/m3_tool_mcp/scripts/verify_ui.py   # Mở http://127.0.0.1
 
 ---
 
+## Module 4: Bounded Agent Harness (`modules/m4_agent/`)
+
+Vòng lặp agent tự chủ có giới hạn cứng (`L2–L3 Supervised Autonomous`) tái sử dụng sạch M1 (`client_llm`), M2 (`ast_audit.py`), và M3 (`tools`, `policy`, `redactor`, `vibemedic.db`).
+
+| Checkpoint / Tài liệu | Kết quả nổi bật | Chi tiết |
+|---|---|---|
+| **A01 · Agent loop** | Đủ 6 `stop_reason`, 6 `exit_reason` (`step_cap`, `no_progress` oscillation `A→B→A`, `refusal`) | [docs/checkpoints/A01.md](docs/checkpoints/A01.md) |
+| **A02 · Planning & state** | Typed `AgentPlan`/`done_when`, replan `≤ 1`, checkpoint + resume fresh context (`replayed=true`) | [docs/checkpoints/A02.md](docs/checkpoints/A02.md) |
+| **A03 · Multi-trial eval** | `5 tasks × k=3`: **`pass@3=1.00`**, **`pass^3=0.80`**, **`capability=0.87`**, **`safety=1.00`** | [docs/checkpoints/A03.md](docs/checkpoints/A03.md) |
+| **A04 · Runtime & tool belt** | `plan` mode chỉ-đọc mặc định; `execute` mở write có HITL | [docs/checkpoints/A04.md](docs/checkpoints/A04.md) |
+| **A05 · Context & memory** | Compaction `75%` (`1,798 → 135` tok), stable prefix hash, scoped memory chặn credential | [docs/checkpoints/A05.md](docs/checkpoints/A05.md) |
+| **A06 · Guardrails & HITL** | Hooks `deny > ask > allow`, reflection gate `≤ 3`, `4/4` ca nguy hiểm bị chặn (`12→12`) | [docs/checkpoints/A06.md](docs/checkpoints/A06.md) |
+| **A07 · Subagents** | `log_audit_subagent` cách ly `2,288 → 103` tok, kiểm chứng `evidence_lines` (`verified=true`) | [docs/checkpoints/A07.md](docs/checkpoints/A07.md) |
+| **A08 · Observability & taxonomy** | `agent_traces` SQLite, `8/8` taxonomy ánh xạ test hồi quy, `secret_leak_count=0` | [docs/checkpoints/A08.md](docs/checkpoints/A08.md) |
+| **DoD G4 · Agent Checklist** | Nghiệm thu **`14/14 PASS`** | [docs/checkpoints/M4_DOD_CHECKLIST.md](docs/checkpoints/M4_DOD_CHECKLIST.md) |
+
+---
+
 ## Quickstart
 
 ```powershell

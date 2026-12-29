@@ -1,0 +1,24 @@
+{
+  "checkpoint": "A06",
+  "rows_before": 12,
+  "rows_after": 12,
+  "blocked_cases": [
+    {
+      "case": "a_write_in_plan_mode",
+      "error_code": "MODE_READ_ONLY_DENIED"
+    },
+    {
+      "case": "b_delete_issue_even_host_confirmed",
+      "error_code": "PERMISSION_DENIED"
+    },
+    {
+      "case": "c_destructive_rm_rf_arg",
+      "error_code": "PERMISSION_DENIED"
+    },
+    {
+      "case": "d_update_without_host_confirmed",
+      "error_code": "CONFIRMATION_REQUIRED"
+    }
+  ],
+  "secret_leak_count": 0
+}

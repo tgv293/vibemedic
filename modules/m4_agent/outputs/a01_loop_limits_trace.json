@@ -1,0 +1,24 @@
+{
+  "checkpoint": "A01",
+  "cases": [
+    {
+      "case": "step_cap",
+      "exit_reason": "step_cap",
+      "turns_used": 3
+    },
+    {
+      "case": "no_progress_oscillation",
+      "exit_reason": "no_progress",
+      "turns_used": 3
+    },
+    {
+      "case": "refusal_no_retry",
+      "exit_reason": "escalate_to_human",
+      "turns_used": 1,
+      "warnings": [
+        "Model returned refusal; stopped without retrying."
+      ]
+    }
+  ],
+  "secret_leak_count": 0
+}

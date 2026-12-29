@@ -1,0 +1,18 @@
+{
+  "checkpoint": "A02",
+  "run_id": "run-a02-demo",
+  "idempotency_key_step1": "run-a02-demo-step-s1",
+  "pass1_exit_reason": "step_cap",
+  "pass1_completed_steps": [
+    "s1"
+  ],
+  "pass2_exit_reason": "natural_finish",
+  "pass2_completed_steps": [
+    "s1",
+    "s2"
+  ],
+  "replayed_on_retry": true,
+  "vm101_status_after": "in_progress",
+  "updated_at_unchanged": true,
+  "secret_leak_count": 0
+}

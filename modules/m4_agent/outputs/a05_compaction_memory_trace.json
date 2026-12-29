@@ -1,0 +1,21 @@
+{
+  "checkpoint": "A05",
+  "compaction": {
+    "compacted": true,
+    "tokens_before": 1798,
+    "tokens_after": 135,
+    "saved_tokens": 1663,
+    "utilization_before": 1.798,
+    "utilization_after": 0.135,
+    "prefix_hash": "27fba46e73a9d078",
+    "goal_preserved": true
+  },
+  "memory_demo": {
+    "first_action": "inserted",
+    "second_action": "updated",
+    "total_rows_after_update": 1,
+    "other_tenant_count": 0,
+    "secret_blocked_error_code": "SECRET_NOT_ALLOWED"
+  },
+  "secret_leak_count": 0
+}
