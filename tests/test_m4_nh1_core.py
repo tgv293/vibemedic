@@ -198,6 +198,63 @@ def test_no_progress_repeat_and_oscillation_detector(tmp_path: Path) -> None:
     assert osc_res["turns_used"] == 3
 
 
+def test_read_write_readback_not_flagged_as_oscillation(tmp_path: Path) -> None:
+    db_path = _setup_db(tmp_path)
+    plan = _sample_plan()
+
+    seq = iter(
+        [
+            ModelTurnResult(
+                stop_reason="tool_use",
+                tool_calls=[
+                    {"name": "get_issue", "step_id": "s1", "args": {"issue_key": "VM-101"}}
+                ],
+            ),
+            ModelTurnResult(
+                stop_reason="tool_use",
+                tool_calls=[
+                    {
+                        "name": "update_issue_status",
+                        "step_id": "s1",
+                        "args": {
+                            "issue_key": "VM-101",
+                            "new_status": "in_progress",
+                            "idempotency_key": "rwr-fix-001",
+                        },
+                    }
+                ],
+            ),
+            ModelTurnResult(
+                stop_reason="tool_use",
+                tool_calls=[
+                    {"name": "get_issue", "step_id": "s2", "args": {"issue_key": "VM-101"}}
+                ],
+            ),
+            ModelTurnResult(stop_reason="end_turn", text="Updated and verified via read-back."),
+        ]
+    )
+
+    res = run_agent_loop(
+        run_id="run-rwr-verify",
+        goal=plan.goal,
+        plan=plan,
+        db_path=db_path,
+        mode="execute",
+        host_confirmed=True,
+        limits=LoopLimits(max_turns=6, repeat_limit=3),
+        model_fn=lambda _m, _t: next(seq),
+    )
+    assert res["exit_reason"] == "natural_finish"
+    assert res["turns_used"] == 4
+    with closing(get_connection(db_path)) as conn:
+        assert (
+            conn.execute("SELECT status FROM issues WHERE issue_key = ?", ("VM-101",)).fetchone()[
+                "status"
+            ]
+            == "in_progress"
+        )
+
+
 def test_plan_mode_blocks_write_and_hooks_block_destructive(tmp_path: Path) -> None:
     db_path = _setup_db(tmp_path)
     assert "update_issue_status" not in [s["name"] for s in get_runtime_tool_specs("plan")]

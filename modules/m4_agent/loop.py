@@ -37,6 +37,7 @@ from modules.m4_agent.tracing import TraceCollector
 ModelFn = Callable[[list[dict[str, Any]], list[dict[str, Any]]], ModelTurnResult]
 ClockFn = Callable[[], float]
 TRANSIENT_ERROR_CODES = frozenset({"DATABASE_ERROR", "TRANSIENT_ERROR", "TIMEOUT"})
+STATE_MUTATING_TOOLS = frozenset({"update_issue_status", "memory_upsert"})
 
 
 def _call_hash(tool_name: str, raw_args: dict[str, Any] | None) -> str:
@@ -321,6 +322,18 @@ def run_agent_loop(
             event["tool_outcomes"].append(outcome)
             state["tool_results"].append(outcome)
             messages.append({"role": "tool", "name": tool_name, "content": outcome})
+
+            # Real state mutation (non-error, non-replayed) is genuine progress:
+            # reset repeat/oscillation trackers so read-before-write -> write -> read-back passes.
+            if (
+                tool_name in STATE_MUTATING_TOOLS
+                and not outcome.get("is_error")
+                and isinstance(outcome.get("data"), dict)
+                and outcome["data"].get("replayed") is not True
+            ):
+                call_history.clear()
+                call_counts.clear()
+
             if tracer is not None:
                 tracer.record_span(
                     turn=turns_used,
