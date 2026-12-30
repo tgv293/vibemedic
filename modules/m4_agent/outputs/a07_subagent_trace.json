@@ -1,0 +1,31 @@
+{
+  "checkpoint": "A07",
+  "log_lines": 150,
+  "subagent_context_tokens": 2288,
+  "returned_summary_tokens": 103,
+  "blocked_calls": [
+    {
+      "is_error": true,
+      "tool_name": "delete_issue",
+      "error_code": "PERMISSION_DENIED",
+      "message": "Tool 'delete_issue' is denied by PreToolUse guardrail hook.",
+      "hint": "Do not retry denied destructive operations. Escalate to a human operator."
+    }
+  ],
+  "report": {
+    "subagent_name": "log_audit_subagent",
+    "scope_analyzed": "ci_build.log",
+    "summary": "Build failed due to SQLite CHECK constraint rejecting an invalid status enum.",
+    "error_signatures": [
+      "sqlite3.IntegrityError: CHECK constraint failed: status"
+    ],
+    "ast_finding_count": 0,
+    "evidence_lines": [
+      "ERROR sqlite3.IntegrityError: CHECK constraint failed: status"
+    ],
+    "recommended_next_step": "Validate issue status enum before INSERT."
+  },
+  "verified": true,
+  "verify_errors": [],
+  "secret_leak_count": 0
+}
