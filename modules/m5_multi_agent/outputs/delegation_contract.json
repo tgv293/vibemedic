@@ -1,0 +1,165 @@
+{
+  "module": "m5_multi_agent",
+  "checkpoint": "M02",
+  "topology": {
+    "chosen_topology": "supervisor",
+    "integrator_id": "supervisor_integrator",
+    "worker_ids": [
+      "security_auditor",
+      "triage_analyst",
+      "patch_verifier"
+    ],
+    "max_fan_out": 3,
+    "max_delegation_depth": 1,
+    "max_worker_retries": 1,
+    "expected_token_multiple": [
+      2.2,
+      3.0
+    ],
+    "rationale": "Supervisor topology (1 Integrator + 3 specialist Workers) fits VibeMedic because security scanning, ticket triage parsing, and report formatting are independent tasks that benefit from isolated contexts and parallel git worktrees, while keeping one accountable integrator to reconcile outputs and run the shared test suite.",
+    "protocol_notes": "Use MCP for agent-to-tool connections (reading SQLite issues, running ast_audit.py). Use A2A-style contracts only for cross-agent delegation across independent boundaries; treat every message received from another agent as untrusted input."
+  },
+  "briefs": [
+    {
+      "contract_id": "m5-brief-security-01",
+      "worker_id": "security_auditor",
+      "worktree_branch": "wt-security",
+      "goal": "Detect unsafe eval() and pickle.loads() calls cleanly in security_checks.py.",
+      "scope": [
+        "security_checks.py"
+      ],
+      "out_of_scope": [
+        "ticket_parser.py",
+        "report_formatter.py",
+        "test_shared_suite.py"
+      ],
+      "inputs": [
+        "security_checks.py",
+        "test_shared_suite.py"
+      ],
+      "allowed_tools": [
+        "read_file",
+        "edit_scoped_file",
+        "ast_audit"
+      ],
+      "permission_mode": "scoped_write",
+      "output_contract": "WorkerReport JSON (summary <= 600 chars, changed_files, evidence lines with git diff --name-only and targeted test output).",
+      "stop_condition": "Stop after fixing security_checks.py or exhausting 1 retry / budget.",
+      "budget": {
+        "max_turns": 4,
+        "max_tokens": 2500,
+        "max_seconds": 60,
+        "max_retries": 1
+      }
+    },
+    {
+      "contract_id": "m5-brief-triage-02",
+      "worker_id": "triage_analyst",
+      "worktree_branch": "wt-triage",
+      "goal": "Normalize ticket priority values strictly to P0/P1/P2/unknown in ticket_parser.py.",
+      "scope": [
+        "ticket_parser.py"
+      ],
+      "out_of_scope": [
+        "security_checks.py",
+        "report_formatter.py",
+        "test_shared_suite.py"
+      ],
+      "inputs": [
+        "ticket_parser.py",
+        "test_shared_suite.py"
+      ],
+      "allowed_tools": [
+        "read_file",
+        "edit_scoped_file"
+      ],
+      "permission_mode": "scoped_write",
+      "output_contract": "WorkerReport JSON (summary <= 600 chars, changed_files, evidence lines proving valid and invalid priority normalization).",
+      "stop_condition": "Stop after fixing ticket_parser.py or exhausting 1 retry / budget.",
+      "budget": {
+        "max_turns": 4,
+        "max_tokens": 2500,
+        "max_seconds": 60,
+        "max_retries": 1
+      }
+    },
+    {
+      "contract_id": "m5-brief-formatter-03",
+      "worker_id": "patch_verifier",
+      "worktree_branch": "wt-formatter",
+      "goal": "Include finding count and severity header deterministically in report_formatter.py.",
+      "scope": [
+        "report_formatter.py"
+      ],
+      "out_of_scope": [
+        "security_checks.py",
+        "ticket_parser.py",
+        "test_shared_suite.py"
+      ],
+      "inputs": [
+        "report_formatter.py",
+        "test_shared_suite.py"
+      ],
+      "allowed_tools": [
+        "read_file",
+        "edit_scoped_file"
+      ],
+      "permission_mode": "scoped_write",
+      "output_contract": "WorkerReport JSON (summary <= 600 chars, changed_files, evidence lines showing formatted summary output).",
+      "stop_condition": "Stop after fixing report_formatter.py or exhausting 1 retry / budget.",
+      "budget": {
+        "max_turns": 4,
+        "max_tokens": 2500,
+        "max_seconds": 60,
+        "max_retries": 1
+      }
+    }
+  ],
+  "worker_reports": [
+    {
+      "contract_id": "m5-brief-security-01",
+      "worker_id": "security_auditor",
+      "branch": "wt-security",
+      "status": "completed",
+      "summary": "Added VM003:pickle detection alongside VM001:eval in security_checks.py.",
+      "changed_files": [
+        "security_checks.py"
+      ],
+      "evidence": [
+        "git diff --name-only main..wt-security -> ['security_checks.py']",
+        "commit 4a81d4e"
+      ],
+      "tokens_used": 420
+    },
+    {
+      "contract_id": "m5-brief-triage-02",
+      "worker_id": "triage_analyst",
+      "branch": "wt-triage",
+      "status": "completed",
+      "summary": "Constrained normalize_priority() output to P0/P1/P2/unknown in ticket_parser.py.",
+      "changed_files": [
+        "ticket_parser.py"
+      ],
+      "evidence": [
+        "git diff --name-only main..wt-triage -> ['ticket_parser.py']",
+        "commit 8f298a1"
+      ],
+      "tokens_used": 420
+    },
+    {
+      "contract_id": "m5-brief-formatter-03",
+      "worker_id": "patch_verifier",
+      "branch": "wt-formatter",
+      "status": "completed",
+      "summary": "Added deterministic Findings count header and bullet list in report_formatter.py.",
+      "changed_files": [
+        "report_formatter.py"
+      ],
+      "evidence": [
+        "git diff --name-only main..wt-formatter -> ['report_formatter.py']",
+        "commit 2df8602"
+      ],
+      "tokens_used": 420
+    }
+  ]
+}
