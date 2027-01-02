@@ -1,0 +1,179 @@
+{
+  "module": "m6_orchestrator",
+  "checkpoint": "O02",
+  "simulated_fault_injection": true,
+  "duplicate_db_writes": 0,
+  "ledger_row_count": 1,
+  "secret_leak_count": 0,
+  "cases": {
+    "fi_transient_429_recovery": {
+      "result": {
+        "first_write": {
+          "replayed": false,
+          "idempotency_key": "fi-429-key-001",
+          "worker_id": "billing_worker",
+          "payload": {
+            "status": "resolved",
+            "note": "recovered on try 3"
+          },
+          "created_at": "2027-01-02T03:31:55Z"
+        },
+        "replay_check": {
+          "replayed": true,
+          "idempotency_key": "fi-429-key-001",
+          "worker_id": "billing_worker",
+          "payload": {
+            "status": "resolved",
+            "note": "recovered on try 3"
+          },
+          "created_at": "2027-01-02T03:31:55Z"
+        }
+      },
+      "meta": {
+        "ok": true,
+        "error_class": null,
+        "retries_used": 2,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "error",
+            "error_class": "transient",
+            "error_type": "TransientServiceError",
+            "message": "Simulated HTTP 429 on attempt 1",
+            "retry_after": 0.05,
+            "backoff_sec": 0.05
+          },
+          {
+            "attempt": 2,
+            "status": "error",
+            "error_class": "transient",
+            "error_type": "TransientServiceError",
+            "message": "Simulated HTTP 429 on attempt 2",
+            "retry_after": 0.05,
+            "backoff_sec": 0.05
+          },
+          {
+            "attempt": 3,
+            "status": "ok"
+          }
+        ]
+      }
+    },
+    "fi_permanent_400_fail_fast": {
+      "first": {
+        "ok": false,
+        "error_class": "permanent",
+        "retries_used": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "error",
+            "error_class": "permanent",
+            "error_type": "PermanentServiceError",
+            "message": "Bad request schema",
+            "retry_after": null,
+            "backoff_sec": 0.0
+          }
+        ],
+        "message": "Bad request schema"
+      },
+      "second": {
+        "ok": false,
+        "error_class": "permanent",
+        "retries_used": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "error",
+            "error_class": "permanent",
+            "error_type": "PermanentServiceError",
+            "message": "Bad request schema",
+            "retry_after": null,
+            "backoff_sec": 0.0
+          }
+        ],
+        "message": "Bad request schema"
+      },
+      "third_cb_open": {
+        "ok": false,
+        "error_class": "circuit_open",
+        "retries_used": 0,
+        "attempts": [],
+        "message": "CircuitBreaker is open; call skipped."
+      },
+      "circuit_state": "open"
+    },
+    "fi_worker_timeout_and_budget_partial": {
+      "incident_id": "inc-fi-03",
+      "mode": "orchestrator_workers",
+      "status": "partial",
+      "succeeded_workers": [
+        "auth_worker",
+        "db_worker"
+      ],
+      "failed_workers": [
+        {
+          "worker_id": "billing_worker",
+          "status": "timeout",
+          "error": "Worker 'billing_worker' exceeded per_worker_timeout_sec=0.25."
+        }
+      ],
+      "synthesis": "[worker: auth_worker] auth.log shows 14 expired JWT tokens.\n[worker: db_worker] db_status.json healthy, WAL active.\n[worker: billing_worker] FAILED (timeout): Worker 'billing_worker' exceeded per_worker_timeout_sec=0.25.",
+      "worker_results": [
+        {
+          "worker_id": "auth_worker",
+          "status": "ok",
+          "summary": "auth.log shows 14 expired JWT tokens.",
+          "evidence": [
+            "auth.log:42 JWT expired"
+          ],
+          "error": null,
+          "tokens_used": 180,
+          "steps_used": 1,
+          "retries_used": 0
+        },
+        {
+          "worker_id": "billing_worker",
+          "status": "timeout",
+          "summary": "",
+          "evidence": [],
+          "error": "Worker 'billing_worker' exceeded per_worker_timeout_sec=0.25.",
+          "tokens_used": 0,
+          "steps_used": 0,
+          "retries_used": 0
+        },
+        {
+          "worker_id": "db_worker",
+          "status": "ok",
+          "summary": "db_status.json healthy, WAL active.",
+          "evidence": [
+            "db_status.json: healthy"
+          ],
+          "error": null,
+          "tokens_used": 140,
+          "steps_used": 1,
+          "retries_used": 0
+        }
+      ],
+      "total_tokens": 320,
+      "budget": {
+        "elapsed_sec": 0.61,
+        "steps_used": 3,
+        "tokens_used": 470,
+        "cost_usd": 0.0,
+        "retries_used": 0,
+        "max_allowed_retries": 2,
+        "limits": {
+          "max_wall_clock_sec": 60.0,
+          "max_total_steps": 10,
+          "max_total_tokens": 500,
+          "max_cost_usd": 0.1,
+          "max_concurrency": 3,
+          "max_retry_ratio": 0.2,
+          "per_worker_timeout_sec": 0.25,
+          "per_worker_step_cap": 3
+        }
+      }
+    }
+  }
+}

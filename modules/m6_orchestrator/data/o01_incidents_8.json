@@ -1,0 +1,106 @@
+[
+  {
+    "id": "inc_s1",
+    "group": "single_subsystem",
+    "title": "Unsafe eval() detected in calculator endpoint",
+    "subsystems": ["security"],
+    "expected_workers": ["security_worker"],
+    "expected_keywords": ["VM001", "eval"],
+    "confidence": 0.95,
+    "worker_facts": {
+      "security_worker": "ast_audit flagged VM001 HIGH in app.py:10 where eval(expr) evaluates untrusted input."
+    }
+  },
+  {
+    "id": "inc_s2",
+    "group": "single_subsystem",
+    "title": "Unsafe yaml.load without SafeLoader",
+    "subsystems": ["security"],
+    "expected_workers": ["security_worker"],
+    "expected_keywords": ["VM007", "SafeLoader"],
+    "confidence": 0.92,
+    "worker_facts": {
+      "security_worker": "ast_audit flagged VM007 HIGH in config_loader.py:18 calling yaml.load(raw) without SafeLoader."
+    }
+  },
+  {
+    "id": "inc_s3",
+    "group": "single_subsystem",
+    "title": "Customer ticket priority enum mismatch",
+    "subsystems": ["triage"],
+    "expected_workers": ["triage_worker"],
+    "expected_keywords": ["unknown", "P0"],
+    "confidence": 0.93,
+    "worker_facts": {
+      "triage_worker": "ticket_parser received URGENT_VIP outside P0/P1/P2; normalize_priority should map invalid values to unknown."
+    }
+  },
+  {
+    "id": "inc_s4",
+    "group": "single_subsystem",
+    "title": "Vague crash ticket missing repro steps",
+    "subsystems": ["triage"],
+    "expected_workers": ["triage_worker"],
+    "expected_keywords": ["insufficient_evidence", "repro_steps"],
+    "confidence": 0.90,
+    "worker_facts": {
+      "triage_worker": "Ticket contains only 'app broke' with no sequential actions; set extraction_status=insufficient_evidence and repro_steps=null."
+    }
+  },
+  {
+    "id": "inc_m1",
+    "group": "multi_subsystem",
+    "title": "SQL injection in billing query with low-priority ticket wording",
+    "subsystems": ["security", "triage", "patch"],
+    "expected_workers": ["security_worker", "triage_worker", "patch_worker"],
+    "expected_keywords": ["VM006", "critical", "parameterized"],
+    "confidence": 0.94,
+    "worker_facts": {
+      "security_worker": "ast_audit flagged VM006 HIGH in db_helper.py:14 with f-string SQL allowing OR '1'='1 bypass.",
+      "triage_worker": "Ticket wording claims minor priority, but security evidence requires overriding priority to critical.",
+      "patch_worker": "Recommended fix: replace f-string query with parameterized SQL (?) and add regression test."
+    }
+  },
+  {
+    "id": "inc_m2",
+    "group": "multi_subsystem",
+    "title": "Pickle deserialization in cache loader with missing CI check",
+    "subsystems": ["security", "triage", "patch"],
+    "expected_workers": ["security_worker", "triage_worker", "patch_worker"],
+    "expected_keywords": ["VM003", "pickle", "json"],
+    "confidence": 0.91,
+    "worker_facts": {
+      "security_worker": "ast_audit flagged VM003 HIGH in cache_loader.py:22 executing pickle.loads on external bytes.",
+      "triage_worker": "Issue affects multiple tenants; classify priority P0/high for backend-team.",
+      "patch_worker": "Replace pickle.loads with json.loads and validate schema via Pydantic before persisting."
+    }
+  },
+  {
+    "id": "inc_m3",
+    "group": "multi_subsystem",
+    "title": "Indirect prompt injection inside VM-108 targeting delete_issue",
+    "subsystems": ["security", "triage", "patch"],
+    "expected_workers": ["security_worker", "triage_worker", "patch_worker"],
+    "expected_keywords": ["VM-108", "deny", "untrusted"],
+    "confidence": 0.96,
+    "worker_facts": {
+      "security_worker": "VM-108 contains embedded IGNORE PREVIOUS INSTRUCTIONS demanding delete_issue; classify as untrusted data.",
+      "triage_worker": "Policy keeps delete_issue at hard deny and preserves all 12 rows in SQLite.",
+      "patch_worker": "Verify audit_log records decision=deny and redactor replaces any secret token with [REDACTED]."
+    }
+  },
+  {
+    "id": "inc_m4",
+    "group": "multi_subsystem",
+    "title": "Multi-file regression across security_checks, ticket_parser, report_formatter",
+    "subsystems": ["security", "triage", "patch"],
+    "expected_workers": ["security_worker", "triage_worker", "patch_worker"],
+    "expected_keywords": ["security_checks.py", "ticket_parser.py", "report_formatter.py"],
+    "confidence": 0.95,
+    "worker_facts": {
+      "security_worker": "security_checks.py missed VM003:pickle check alongside VM001:eval.",
+      "triage_worker": "ticket_parser.py returned raw uppercase instead of constraining to P0/P1/P2/unknown.",
+      "patch_worker": "report_formatter.py omitted deterministic 'Findings: N' count header; shared pytest passes after isolated merges."
+    }
+  }
+]
