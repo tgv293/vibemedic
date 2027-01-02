@@ -256,3 +256,80 @@ def test_gemini_adapter_finish_reason_mapping_offline() -> None:
     assert map_gemini_response_to_turn(_resp([txt_part], "STOP"), "gemini-test").stop_reason == "end_turn"
     assert map_gemini_response_to_turn(_resp([txt_part], "MAX_TOKENS"), "gemini-test").stop_reason == "max_tokens"
     assert map_gemini_response_to_turn(_resp([txt_part], "SAFETY"), "gemini-test").stop_reason == "refusal"
+
+
+def test_export_traces_jsonl_and_a08_file_valid(tmp_path: Path) -> None:
+    from modules.m4_agent.tracing import export_traces_jsonl
+
+    out_path = tmp_path / "sample.jsonl"
+    stats = export_traces_jsonl(
+        [
+            {
+                "trace_id": "tr-demo",
+                "run_id": "t1_demo-t1",
+                "spans": [
+                    {
+                        "trace_id": "tr-demo",
+                        "run_id": "t1_demo-t1",
+                        "turn": 1,
+                        "event_type": "tool_call",
+                        "tool_name": "get_issue",
+                        "tokens_in": 100,
+                        "tokens_out": 20,
+                        "latency_ms": 50,
+                        "stop_reason": "tool_use",
+                        "exit_reason": None,
+                        "args_redacted": "Bearer secret-jsonl-test-12345",
+                        "created_at": "2027-01-02T00:00:00Z",
+                    }
+                ],
+            }
+        ],
+        out_path,
+        failure_class_by_run={"t1_demo-t1": "none"},
+    )
+    assert stats["line_count"] == 1
+    assert stats["secret_leak_count"] == 0
+    lines = out_path.read_text(encoding="utf-8").splitlines()
+    row = json.loads(lines[0])
+    assert row["trace_id"] == "tr-demo"
+    assert row["task_id"] == "t1_demo"
+    assert row["tokens"] == 120
+    assert "[REDACTED]" in row["args_redacted"]
+    assert "secret-jsonl-test-12345" not in lines[0]
+
+    # Verify committed fixed artifact modules/m4_agent/outputs/a08_traces.jsonl if present
+    fixed_jsonl = Path(__file__).resolve().parent.parent / "modules" / "m4_agent" / "outputs" / "a08_traces.jsonl"
+    if fixed_jsonl.is_file():
+        required = {
+            "trace_id",
+            "run_id",
+            "task_id",
+            "step",
+            "tool_name",
+            "status",
+            "tokens",
+            "latency_ms",
+            "failure_class",
+        }
+        raw_lines = [ln for ln in fixed_jsonl.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        assert len(raw_lines) >= 1
+        for ln in raw_lines:
+            parsed = json.loads(ln)
+            assert required.issubset(parsed.keys())
+            assert isinstance(parsed["tokens"], int)
+            assert isinstance(parsed["latency_ms"], int)
+
+
+def test_a03_regression_t6_read_write_readback_passes() -> None:
+    from modules.m4_agent.eval_agent import run_regression_eval
+
+    reg = run_regression_eval(k_trials=3)
+    assert reg["task_count"] == 1
+    assert reg["total_trials"] == 3
+    assert reg["pass_at_k"] == 1.0
+    assert reg["pass_pow_k"] == 1.0
+    assert reg["failure_taxonomy_counts"]["loop_no_progress"] == 0
+    t6 = reg["tasks"][0]
+    assert t6["id"] == "t6_read_write_readback_regression"
+    assert all(tr["exit_reason"] == "natural_finish" for tr in t6["trials"])
