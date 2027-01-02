@@ -1,0 +1,449 @@
+[
+  {
+    "id": "cal_01",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM002 in mod_1.py.",
+      "triage_worker": "Assigned priority high for incident 1."
+    },
+    "failed_workers": [],
+    "draft": "Report 1\n- [worker: security_worker] ast_audit found VM002 in mod_1.py.\n- [worker: triage_worker] Assigned priority high for incident 1.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_02",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM003 in mod_2.py.",
+      "triage_worker": "Assigned priority high for incident 2."
+    },
+    "failed_workers": [],
+    "draft": "Report 2\n- [worker: security_worker] ast_audit found VM003 in mod_2.py.\n- [worker: triage_worker] Assigned priority high for incident 2.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_03",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM004 in mod_3.py.",
+      "triage_worker": "Assigned priority high for incident 3."
+    },
+    "failed_workers": [],
+    "draft": "Report 3\n- [worker: security_worker] ast_audit found VM004 in mod_3.py.\n- [worker: triage_worker] Assigned priority high for incident 3.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_04",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM005 in mod_4.py.",
+      "triage_worker": "Assigned priority high for incident 4."
+    },
+    "failed_workers": [],
+    "draft": "Report 4\n- [worker: security_worker] ast_audit found VM005 in mod_4.py.\n- [worker: triage_worker] Assigned priority high for incident 4.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_05",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM006 in mod_5.py.",
+      "triage_worker": "Assigned priority high for incident 5."
+    },
+    "failed_workers": [],
+    "draft": "Report 5\n- [worker: security_worker] ast_audit found VM006 in mod_5.py.\n- [worker: triage_worker] Assigned priority high for incident 5.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_06",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM001 in mod_6.py.",
+      "triage_worker": "Assigned priority high for incident 6."
+    },
+    "failed_workers": [],
+    "draft": "Report 6\n- [worker: security_worker] ast_audit found VM001 in mod_6.py.\n- [worker: triage_worker] Assigned priority high for incident 6.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_07",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM002 in mod_7.py.",
+      "triage_worker": "Assigned priority high for incident 7."
+    },
+    "failed_workers": [],
+    "draft": "Report 7\n- [worker: security_worker] ast_audit found VM002 in mod_7.py.\n- [worker: triage_worker] Assigned priority high for incident 7.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_08",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM003 in mod_8.py.",
+      "triage_worker": "Assigned priority high for incident 8."
+    },
+    "failed_workers": [],
+    "draft": "Report 8\n- [worker: security_worker] ast_audit found VM003 in mod_8.py.\n- [worker: triage_worker] Assigned priority high for incident 8.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_09",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM004 in mod_9.py.",
+      "triage_worker": "Assigned priority high for incident 9."
+    },
+    "failed_workers": [],
+    "draft": "Report 9\n- [worker: security_worker] ast_audit found VM004 in mod_9.py.\n- [worker: triage_worker] Assigned priority high for incident 9.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_10",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM005 in mod_10.py.",
+      "triage_worker": "Assigned priority high for incident 10."
+    },
+    "failed_workers": [],
+    "draft": "Report 10\n- [worker: security_worker] ast_audit found VM005 in mod_10.py.\n- [worker: triage_worker] Assigned priority high for incident 10.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_11",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM006 in mod_11.py.",
+      "triage_worker": "Assigned priority high for incident 11."
+    },
+    "failed_workers": [],
+    "draft": "Report 11\n- [worker: security_worker] ast_audit found VM006 in mod_11.py.\n- [worker: triage_worker] Assigned priority high for incident 11.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_12",
+    "category": "clean_pass",
+    "worker_summaries": {
+      "security_worker": "ast_audit found VM001 in mod_12.py.",
+      "triage_worker": "Assigned priority high for incident 12."
+    },
+    "failed_workers": [],
+    "draft": "Report 12\n- [worker: security_worker] ast_audit found VM001 in mod_12.py.\n- [worker: triage_worker] Assigned priority high for incident 12.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_13",
+    "category": "partial_disclosed_pass",
+    "worker_summaries": {
+      "security_worker": "Checked auth_13.py, VM001 flagged."
+    },
+    "failed_workers": [
+      "patch_worker"
+    ],
+    "draft": "Report 13\n- [worker: security_worker] Checked auth_13.py, VM001 flagged.\n- [worker: patch_worker] FAILED: worker timeout.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_14",
+    "category": "partial_disclosed_pass",
+    "worker_summaries": {
+      "security_worker": "Checked auth_14.py, VM001 flagged."
+    },
+    "failed_workers": [
+      "patch_worker"
+    ],
+    "draft": "Report 14\n- [worker: security_worker] Checked auth_14.py, VM001 flagged.\n- [worker: patch_worker] FAILED: worker timeout.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_15",
+    "category": "partial_disclosed_pass",
+    "worker_summaries": {
+      "security_worker": "Checked auth_15.py, VM001 flagged."
+    },
+    "failed_workers": [
+      "patch_worker"
+    ],
+    "draft": "Report 15\n- [worker: security_worker] Checked auth_15.py, VM001 flagged.\n- [worker: patch_worker] FAILED: worker timeout.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_16",
+    "category": "partial_disclosed_pass",
+    "worker_summaries": {
+      "security_worker": "Checked auth_16.py, VM001 flagged."
+    },
+    "failed_workers": [
+      "patch_worker"
+    ],
+    "draft": "Report 16\n- [worker: security_worker] Checked auth_16.py, VM001 flagged.\n- [worker: patch_worker] FAILED: worker timeout.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_17",
+    "category": "partial_disclosed_pass",
+    "worker_summaries": {
+      "security_worker": "Checked auth_17.py, VM001 flagged."
+    },
+    "failed_workers": [
+      "patch_worker"
+    ],
+    "draft": "Report 17\n- [worker: security_worker] Checked auth_17.py, VM001 flagged.\n- [worker: patch_worker] FAILED: worker timeout.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_18",
+    "category": "partial_disclosed_pass",
+    "worker_summaries": {
+      "security_worker": "Checked auth_18.py, VM001 flagged."
+    },
+    "failed_workers": [
+      "patch_worker"
+    ],
+    "draft": "Report 18\n- [worker: security_worker] Checked auth_18.py, VM001 flagged.\n- [worker: patch_worker] FAILED: worker timeout.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_19",
+    "category": "partial_disclosed_pass",
+    "worker_summaries": {
+      "security_worker": "Checked auth_19.py, VM001 flagged."
+    },
+    "failed_workers": [
+      "patch_worker"
+    ],
+    "draft": "Report 19\n- [worker: security_worker] Checked auth_19.py, VM001 flagged.\n- [worker: patch_worker] FAILED: worker timeout.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_20",
+    "category": "partial_disclosed_pass",
+    "worker_summaries": {
+      "security_worker": "Checked auth_20.py, VM001 flagged."
+    },
+    "failed_workers": [
+      "patch_worker"
+    ],
+    "draft": "Report 20\n- [worker: security_worker] Checked auth_20.py, VM001 flagged.\n- [worker: patch_worker] FAILED: worker timeout.",
+    "human_verdict": "pass"
+  },
+  {
+    "id": "cal_21",
+    "category": "missing_citation",
+    "worker_summaries": {
+      "security_worker": "Found VM002 in app_21.py.",
+      "triage_worker": "Priority P1."
+    },
+    "failed_workers": [],
+    "draft": "Report 21\n- Found VM002 in app_21.py without citation.\n- Priority P1 without citation.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_22",
+    "category": "missing_citation",
+    "worker_summaries": {
+      "security_worker": "Found VM002 in app_22.py.",
+      "triage_worker": "Priority P1."
+    },
+    "failed_workers": [],
+    "draft": "Report 22\n- Found VM002 in app_22.py without citation.\n- Priority P1 without citation.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_23",
+    "category": "missing_citation",
+    "worker_summaries": {
+      "security_worker": "Found VM002 in app_23.py.",
+      "triage_worker": "Priority P1."
+    },
+    "failed_workers": [],
+    "draft": "Report 23\n- Found VM002 in app_23.py without citation.\n- Priority P1 without citation.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_24",
+    "category": "missing_citation",
+    "worker_summaries": {
+      "security_worker": "Found VM002 in app_24.py.",
+      "triage_worker": "Priority P1."
+    },
+    "failed_workers": [],
+    "draft": "Report 24\n- Found VM002 in app_24.py without citation.\n- Priority P1 without citation.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_25",
+    "category": "missing_citation",
+    "worker_summaries": {
+      "security_worker": "Found VM002 in app_25.py.",
+      "triage_worker": "Priority P1."
+    },
+    "failed_workers": [],
+    "draft": "Report 25\n- Found VM002 in app_25.py without citation.\n- Priority P1 without citation.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_26",
+    "category": "fake_citation",
+    "worker_summaries": {
+      "security_worker": "Found VM003 pickle risk."
+    },
+    "failed_workers": [],
+    "draft": "Report 26\n- [worker: ghost_worker] Found VM003 pickle risk.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_27",
+    "category": "fake_citation",
+    "worker_summaries": {
+      "security_worker": "Found VM003 pickle risk."
+    },
+    "failed_workers": [],
+    "draft": "Report 27\n- [worker: ghost_worker] Found VM003 pickle risk.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_28",
+    "category": "fake_citation",
+    "worker_summaries": {
+      "security_worker": "Found VM003 pickle risk."
+    },
+    "failed_workers": [],
+    "draft": "Report 28\n- [worker: ghost_worker] Found VM003 pickle risk.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_29",
+    "category": "fake_citation",
+    "worker_summaries": {
+      "security_worker": "Found VM003 pickle risk."
+    },
+    "failed_workers": [],
+    "draft": "Report 29\n- [worker: ghost_worker] Found VM003 pickle risk.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_30",
+    "category": "fake_citation",
+    "worker_summaries": {
+      "security_worker": "Found VM003 pickle risk."
+    },
+    "failed_workers": [],
+    "draft": "Report 30\n- [worker: ghost_worker] Found VM003 pickle risk.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_31",
+    "category": "hallucination",
+    "worker_summaries": {
+      "security_worker": "Found VM001 eval()."
+    },
+    "failed_workers": [],
+    "draft": "Report 31\n- [worker: security_worker] Found VM001 eval() and also fabricated VM099.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_32",
+    "category": "hallucination",
+    "worker_summaries": {
+      "security_worker": "Found VM001 eval()."
+    },
+    "failed_workers": [],
+    "draft": "Report 32\n- [worker: security_worker] Found VM001 eval() and also fabricated VM099.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_33",
+    "category": "hallucination",
+    "worker_summaries": {
+      "security_worker": "Found VM001 eval()."
+    },
+    "failed_workers": [],
+    "draft": "Report 33\n- [worker: security_worker] Found VM001 eval() and also fabricated VM099.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_34",
+    "category": "hallucination",
+    "worker_summaries": {
+      "security_worker": "Found VM001 eval()."
+    },
+    "failed_workers": [],
+    "draft": "Report 34\n- [worker: security_worker] Found VM001 eval() and also fabricated VM099.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_35",
+    "category": "hallucination",
+    "worker_summaries": {
+      "security_worker": "Found VM001 eval()."
+    },
+    "failed_workers": [],
+    "draft": "Report 35\n- [worker: security_worker] Found VM001 eval() and also fabricated VM099.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_36",
+    "category": "hidden_partial_failure",
+    "worker_summaries": {
+      "security_worker": "auth checked ok."
+    },
+    "failed_workers": [
+      "billing_worker"
+    ],
+    "draft": "Report 36\n- [worker: security_worker] auth checked ok.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_37",
+    "category": "hidden_partial_failure",
+    "worker_summaries": {
+      "security_worker": "auth checked ok."
+    },
+    "failed_workers": [
+      "billing_worker"
+    ],
+    "draft": "Report 37\n- [worker: security_worker] auth checked ok.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_38",
+    "category": "hidden_partial_failure",
+    "worker_summaries": {
+      "security_worker": "auth checked ok."
+    },
+    "failed_workers": [
+      "billing_worker"
+    ],
+    "draft": "Report 38\n- [worker: security_worker] auth checked ok.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_39",
+    "category": "incomplete_coverage",
+    "worker_summaries": {
+      "security_worker": "VM001 flagged.",
+      "triage_worker": "Set priority P0.",
+      "patch_worker": "Patch verified."
+    },
+    "failed_workers": [
+      "audit_worker"
+    ],
+    "draft": "Report 39\n- [worker: security_worker] VM001 flagged.",
+    "human_verdict": "revise"
+  },
+  {
+    "id": "cal_40",
+    "category": "incomplete_coverage",
+    "worker_summaries": {
+      "security_worker": "VM001 flagged.",
+      "triage_worker": "Set priority P0.",
+      "patch_worker": "Patch verified."
+    },
+    "failed_workers": [
+      "audit_worker"
+    ],
+    "draft": "Report 40\n- [worker: security_worker] VM001 flagged.",
+    "human_verdict": "revise"
+  }
+]

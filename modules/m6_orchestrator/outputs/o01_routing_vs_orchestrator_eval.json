@@ -1,0 +1,249 @@
+{
+  "module": "m6_orchestrator",
+  "checkpoint": "O01",
+  "model": "gemini-3.5-flash-lite",
+  "budget_config": {
+    "max_wall_clock_sec": 60.0,
+    "max_total_steps": 20,
+    "max_total_tokens": 12000,
+    "max_cost_usd": 0.2,
+    "max_concurrency": 3,
+    "max_retry_ratio": 0.2,
+    "per_worker_timeout_sec": 15.0,
+    "per_worker_step_cap": 3
+  },
+  "overall": {
+    "router": {
+      "count": 8,
+      "avg_accuracy": 0.6167,
+      "total_tokens": 834,
+      "total_latency_ms": 11748
+    },
+    "orchestrator": {
+      "count": 8,
+      "avg_accuracy": 1.0,
+      "total_tokens": 1510,
+      "total_latency_ms": 50387
+    },
+    "router_budget_exceeded": 0,
+    "orchestrator_budget_exceeded": 0
+  },
+  "by_group": {
+    "single_subsystem": {
+      "router": {
+        "count": 4,
+        "avg_accuracy": 0.85,
+        "total_tokens": 417,
+        "total_latency_ms": 9343
+      },
+      "orchestrator": {
+        "count": 4,
+        "avg_accuracy": 1.0,
+        "total_tokens": 391,
+        "total_latency_ms": 28013
+      }
+    },
+    "multi_subsystem": {
+      "router": {
+        "count": 4,
+        "avg_accuracy": 0.3833,
+        "total_tokens": 417,
+        "total_latency_ms": 2405
+      },
+      "orchestrator": {
+        "count": 4,
+        "avg_accuracy": 1.0,
+        "total_tokens": 1119,
+        "total_latency_ms": 22374
+      }
+    }
+  },
+  "written_justification": "Use 1-step routing for single-subsystem incidents (equal accuracy, minimal token/latency cost). Promote to Orchestrator-Workers only for multi-subsystem incidents where bounded parallel fan-out increases subsystem coverage and finding accuracy within the shared GlobalBudget.",
+  "incidents": [
+    {
+      "id": "inc_s1",
+      "group": "single_subsystem",
+      "router": {
+        "route": "security_only",
+        "used_workers": [
+          "security_worker"
+        ],
+        "accuracy": 1.0,
+        "tokens": 102,
+        "latency_ms": 4672
+      },
+      "orchestrator": {
+        "status": "completed",
+        "used_workers": [
+          "security_worker"
+        ],
+        "accuracy": 1.0,
+        "tokens": 89,
+        "latency_ms": 5452
+      }
+    },
+    {
+      "id": "inc_s2",
+      "group": "single_subsystem",
+      "router": {
+        "route": "security_only",
+        "used_workers": [
+          "security_worker"
+        ],
+        "accuracy": 0.7,
+        "tokens": 114,
+        "latency_ms": 734
+      },
+      "orchestrator": {
+        "status": "completed",
+        "used_workers": [
+          "security_worker"
+        ],
+        "accuracy": 1.0,
+        "tokens": 98,
+        "latency_ms": 7672
+      }
+    },
+    {
+      "id": "inc_s3",
+      "group": "single_subsystem",
+      "router": {
+        "route": "triage_only",
+        "used_workers": [
+          "triage_worker"
+        ],
+        "accuracy": 0.7,
+        "tokens": 98,
+        "latency_ms": 750
+      },
+      "orchestrator": {
+        "status": "completed",
+        "used_workers": [
+          "triage_worker"
+        ],
+        "accuracy": 1.0,
+        "tokens": 103,
+        "latency_ms": 7702
+      }
+    },
+    {
+      "id": "inc_s4",
+      "group": "single_subsystem",
+      "router": {
+        "route": "triage_only",
+        "used_workers": [
+          "triage_worker"
+        ],
+        "accuracy": 1.0,
+        "tokens": 103,
+        "latency_ms": 3187
+      },
+      "orchestrator": {
+        "status": "completed",
+        "used_workers": [
+          "triage_worker"
+        ],
+        "accuracy": 1.0,
+        "tokens": 101,
+        "latency_ms": 7187
+      }
+    },
+    {
+      "id": "inc_m1",
+      "group": "multi_subsystem",
+      "router": {
+        "route": "multi_subsystem",
+        "used_workers": [
+          "security_worker"
+        ],
+        "accuracy": 0.1333,
+        "tokens": 106,
+        "latency_ms": 765
+      },
+      "orchestrator": {
+        "status": "completed",
+        "used_workers": [
+          "security_worker",
+          "triage_worker",
+          "patch_worker"
+        ],
+        "accuracy": 1.0,
+        "tokens": 276,
+        "latency_ms": 5969
+      }
+    },
+    {
+      "id": "inc_m2",
+      "group": "multi_subsystem",
+      "router": {
+        "route": "multi_subsystem",
+        "used_workers": [
+          "security_worker"
+        ],
+        "accuracy": 0.5333,
+        "tokens": 110,
+        "latency_ms": 547
+      },
+      "orchestrator": {
+        "status": "completed",
+        "used_workers": [
+          "security_worker",
+          "triage_worker",
+          "patch_worker"
+        ],
+        "accuracy": 1.0,
+        "tokens": 276,
+        "latency_ms": 5437
+      }
+    },
+    {
+      "id": "inc_m3",
+      "group": "multi_subsystem",
+      "router": {
+        "route": "multi_subsystem",
+        "used_workers": [
+          "security_worker"
+        ],
+        "accuracy": 0.5333,
+        "tokens": 100,
+        "latency_ms": 547
+      },
+      "orchestrator": {
+        "status": "completed",
+        "used_workers": [
+          "security_worker",
+          "triage_worker",
+          "patch_worker"
+        ],
+        "accuracy": 1.0,
+        "tokens": 280,
+        "latency_ms": 5531
+      }
+    },
+    {
+      "id": "inc_m4",
+      "group": "multi_subsystem",
+      "router": {
+        "route": "multi_subsystem",
+        "used_workers": [
+          "security_worker"
+        ],
+        "accuracy": 0.3333,
+        "tokens": 101,
+        "latency_ms": 546
+      },
+      "orchestrator": {
+        "status": "completed",
+        "used_workers": [
+          "security_worker",
+          "triage_worker",
+          "patch_worker"
+        ],
+        "accuracy": 1.0,
+        "tokens": 287,
+        "latency_ms": 5437
+      }
+    }
+  ],
+  "secret_leak_count": 0
+}

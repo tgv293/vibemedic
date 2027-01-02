@@ -1,0 +1,56 @@
+{
+  "module": "m6_orchestrator",
+  "checkpoint": "O03",
+  "model": "gemini-3.5-flash-lite",
+  "evaluator_system_prompt": "You are an independent QA Evaluator (separate role from the report generator). Grade strictly on citations, faithfulness, partial-failure disclosure, and completeness.",
+  "best_version": "draft_v1",
+  "best_draft": "# Incident Report (Round 2)\n\n## Key Findings\n- [worker: security_worker] ast_audit flagged VM006 HIGH in db_helper.py:14 (f-string SQL).\n- [worker: triage_worker] Override priority to critical despite mild ticket wording.\n\n## Partial / Failed Workers\n- [worker: patch_worker] FAILED: timeout",
+  "best_score": {
+    "citation_coverage": 1.0,
+    "faithfulness_no_hallucination": 1.0,
+    "partial_disclosure": 1.0,
+    "completeness": 1.0,
+    "weighted_score": 1.0,
+    "verdict": "pass",
+    "critiques": [],
+    "evaluator_prompt_role": "independent_rubric_evaluator"
+  },
+  "best_draft_selected": true,
+  "revisions_used": 1,
+  "max_revisions": 2,
+  "history": [
+    {
+      "version": "draft_v0",
+      "draft": "Incident Report: inc_m1\n- SQL injection VM006 found in db_helper.py:14.\n- Priority should be critical.",
+      "score": {
+        "citation_coverage": 0.0,
+        "faithfulness_no_hallucination": 1.0,
+        "partial_disclosure": 0.0,
+        "completeness": 0.0,
+        "weighted_score": 0.35,
+        "verdict": "revise",
+        "critiques": [
+          "Every key bullet must include a valid [worker: <worker_id>] citation.",
+          "Failed/partial workers omitted from report: ['patch_worker'].",
+          "Missing successful worker summaries: ['security_worker', 'triage_worker']."
+        ],
+        "evaluator_prompt_role": "independent_rubric_evaluator"
+      }
+    },
+    {
+      "version": "draft_v1",
+      "draft": "# Incident Report (Round 2)\n\n## Key Findings\n- [worker: security_worker] ast_audit flagged VM006 HIGH in db_helper.py:14 (f-string SQL).\n- [worker: triage_worker] Override priority to critical despite mild ticket wording.\n\n## Partial / Failed Workers\n- [worker: patch_worker] FAILED: timeout",
+      "score": {
+        "citation_coverage": 1.0,
+        "faithfulness_no_hallucination": 1.0,
+        "partial_disclosure": 1.0,
+        "completeness": 1.0,
+        "weighted_score": 1.0,
+        "verdict": "pass",
+        "critiques": [],
+        "evaluator_prompt_role": "independent_rubric_evaluator"
+      }
+    }
+  ],
+  "secret_leak_count": 0
+}

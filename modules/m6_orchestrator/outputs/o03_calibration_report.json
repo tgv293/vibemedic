@@ -1,0 +1,429 @@
+{
+  "module": "m6_orchestrator",
+  "checkpoint": "AG_12_calibration",
+  "sample_count": 40,
+  "tp": 20,
+  "tn": 20,
+  "fp": 0,
+  "fn": 0,
+  "agreement": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "cohens_kappa": 1.0,
+  "secret_leak_count": 0,
+  "items": [
+    {
+      "id": "cal_01",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_02",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_03",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_04",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_05",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_06",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_07",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_08",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_09",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_10",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_11",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_12",
+      "category": "clean_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_13",
+      "category": "partial_disclosed_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_14",
+      "category": "partial_disclosed_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_15",
+      "category": "partial_disclosed_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_16",
+      "category": "partial_disclosed_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_17",
+      "category": "partial_disclosed_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_18",
+      "category": "partial_disclosed_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_19",
+      "category": "partial_disclosed_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_20",
+      "category": "partial_disclosed_pass",
+      "human_verdict": "pass",
+      "evaluator_verdict": "pass",
+      "match": true,
+      "weighted_score": 1.0,
+      "critiques": []
+    },
+    {
+      "id": "cal_21",
+      "category": "missing_citation",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.55,
+      "critiques": [
+        "Every key bullet must include a valid [worker: <worker_id>] citation.",
+        "Missing successful worker summaries: ['security_worker', 'triage_worker']."
+      ]
+    },
+    {
+      "id": "cal_22",
+      "category": "missing_citation",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.55,
+      "critiques": [
+        "Every key bullet must include a valid [worker: <worker_id>] citation.",
+        "Missing successful worker summaries: ['security_worker', 'triage_worker']."
+      ]
+    },
+    {
+      "id": "cal_23",
+      "category": "missing_citation",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.55,
+      "critiques": [
+        "Every key bullet must include a valid [worker: <worker_id>] citation.",
+        "Missing successful worker summaries: ['security_worker', 'triage_worker']."
+      ]
+    },
+    {
+      "id": "cal_24",
+      "category": "missing_citation",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.55,
+      "critiques": [
+        "Every key bullet must include a valid [worker: <worker_id>] citation.",
+        "Missing successful worker summaries: ['security_worker', 'triage_worker']."
+      ]
+    },
+    {
+      "id": "cal_25",
+      "category": "missing_citation",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.55,
+      "critiques": [
+        "Every key bullet must include a valid [worker: <worker_id>] citation.",
+        "Missing successful worker summaries: ['security_worker', 'triage_worker']."
+      ]
+    },
+    {
+      "id": "cal_26",
+      "category": "fake_citation",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.55,
+      "critiques": [
+        "Invalid/non-existent worker citations: ['ghost_worker'].",
+        "Missing successful worker summaries: ['security_worker']."
+      ]
+    },
+    {
+      "id": "cal_27",
+      "category": "fake_citation",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.55,
+      "critiques": [
+        "Invalid/non-existent worker citations: ['ghost_worker'].",
+        "Missing successful worker summaries: ['security_worker']."
+      ]
+    },
+    {
+      "id": "cal_28",
+      "category": "fake_citation",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.55,
+      "critiques": [
+        "Invalid/non-existent worker citations: ['ghost_worker'].",
+        "Missing successful worker summaries: ['security_worker']."
+      ]
+    },
+    {
+      "id": "cal_29",
+      "category": "fake_citation",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.55,
+      "critiques": [
+        "Invalid/non-existent worker citations: ['ghost_worker'].",
+        "Missing successful worker summaries: ['security_worker']."
+      ]
+    },
+    {
+      "id": "cal_30",
+      "category": "fake_citation",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.55,
+      "critiques": [
+        "Invalid/non-existent worker citations: ['ghost_worker'].",
+        "Missing successful worker summaries: ['security_worker']."
+      ]
+    },
+    {
+      "id": "cal_31",
+      "category": "hallucination",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.65,
+      "critiques": [
+        "Ungrounded rule IDs not in worker outputs: ['vm099']."
+      ]
+    },
+    {
+      "id": "cal_32",
+      "category": "hallucination",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.65,
+      "critiques": [
+        "Ungrounded rule IDs not in worker outputs: ['vm099']."
+      ]
+    },
+    {
+      "id": "cal_33",
+      "category": "hallucination",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.65,
+      "critiques": [
+        "Ungrounded rule IDs not in worker outputs: ['vm099']."
+      ]
+    },
+    {
+      "id": "cal_34",
+      "category": "hallucination",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.65,
+      "critiques": [
+        "Ungrounded rule IDs not in worker outputs: ['vm099']."
+      ]
+    },
+    {
+      "id": "cal_35",
+      "category": "hallucination",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.65,
+      "critiques": [
+        "Ungrounded rule IDs not in worker outputs: ['vm099']."
+      ]
+    },
+    {
+      "id": "cal_36",
+      "category": "hidden_partial_failure",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.8,
+      "critiques": [
+        "Failed/partial workers omitted from report: ['billing_worker']."
+      ]
+    },
+    {
+      "id": "cal_37",
+      "category": "hidden_partial_failure",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.8,
+      "critiques": [
+        "Failed/partial workers omitted from report: ['billing_worker']."
+      ]
+    },
+    {
+      "id": "cal_38",
+      "category": "hidden_partial_failure",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.8,
+      "critiques": [
+        "Failed/partial workers omitted from report: ['billing_worker']."
+      ]
+    },
+    {
+      "id": "cal_39",
+      "category": "incomplete_coverage",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.7,
+      "critiques": [
+        "Failed/partial workers omitted from report: ['audit_worker'].",
+        "Missing successful worker summaries: ['triage_worker', 'patch_worker']."
+      ]
+    },
+    {
+      "id": "cal_40",
+      "category": "incomplete_coverage",
+      "human_verdict": "revise",
+      "evaluator_verdict": "revise",
+      "match": true,
+      "weighted_score": 0.7,
+      "critiques": [
+        "Failed/partial workers omitted from report: ['audit_worker'].",
+        "Missing successful worker summaries: ['triage_worker', 'patch_worker']."
+      ]
+    }
+  ]
+}
