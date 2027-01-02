@@ -1,0 +1,72 @@
+{
+  "module": "m5_multi_agent",
+  "checkpoint": "M01",
+  "base_commit": "cead69f",
+  "baseline_pytest_exit_code": 1,
+  "baseline_pytest_output": "FFF                                                                      [100%]\n================================== FAILURES ===================================\n____________________ test_security_detects_eval_and_pickle ____________________\n\n    def test_security_detects_eval_and_pickle() -> None:\n        found = detect_unsafe_patterns(\"eval(x); pickle.loads(raw)\")\n        assert \"VM001:eval\" in found\n>       assert \"VM003:pickle\" in found\nE       AssertionError: assert 'VM003:pickle' in ['VM001:eval']\n\ntest_shared_suite.py:11: AssertionError\n_____________________ test_ticket_parser_normalizes_enum ______________________\n\n    def test_ticket_parser_normalizes_enum() -> None:\n        assert normalize_priority(\" p0 \") == \"P0\"\n>       assert normalize_priority(\"URGENT_VIP\") == \"unknown\"\nE       AssertionError: assert 'URGENT_VIP' == 'unknown'\nE         \nE         - unknown\nE         + URGENT_VIP\n\ntest_shared_suite.py:16: AssertionError\n_________________ test_report_formatter_includes_count_header _________________\n\n    def test_report_formatter_includes_count_header() -> None:\n        out = format_summary([\"VM001:eval\", \"VM003:pickle\"])\n>       assert out.startswith(\"Findings: 2\\n\")\nE       AssertionError: assert False\nE        +  where False = <built-in method startswith of str object at 0x000002227D3C2F30>('Findings: 2\\n')\nE        +    where <built-in method startswith of str object at 0x000002227D3C2F30> = 'VM001:eval\\nVM003:pickle'.startswith\n\ntest_shared_suite.py:22: AssertionError\n=========================== short test summary info ===========================\nFAILED test_shared_suite.py::test_security_detects_eval_and_pickle - Assertio...\nFAILED test_shared_suite.py::test_ticket_parser_normalizes_enum - AssertionEr...\nFAILED test_shared_suite.py::test_report_formatter_includes_count_header - As...\n3 failed in 0.17s",
+  "worktree_list_during_run": "C:/Users/TaiGV/AppData/Local/Temp/vibemedic_m5_wt_pfm58de_/repo                    cead69f [main]\nC:/Users/TaiGV/AppData/Local/Temp/vibemedic_m5_wt_pfm58de_/worktrees/wt-formatter  cead69f [wt-formatter]\nC:/Users/TaiGV/AppData/Local/Temp/vibemedic_m5_wt_pfm58de_/worktrees/wt-security   cead69f [wt-security]\nC:/Users/TaiGV/AppData/Local/Temp/vibemedic_m5_wt_pfm58de_/worktrees/wt-triage     cead69f [wt-triage]",
+  "worktree_list_after_cleanup": "C:/Users/TaiGV/AppData/Local/Temp/vibemedic_m5_wt_pfm58de_/repo  a13a83f [main]",
+  "branch_diffs": {
+    "wt-security": [
+      "security_checks.py"
+    ],
+    "wt-triage": [
+      "ticket_parser.py"
+    ],
+    "wt-formatter": [
+      "report_formatter.py"
+    ]
+  },
+  "file_collisions": [],
+  "git_log_graph": "*   a13a83f merge: wt-formatter\n|\\  \n| * 2df8602 fix(patch_verifier): update report_formatter.py\n* |   551ffcd merge: wt-triage\n|\\ \\  \n| * | 8f298a1 fix(triage_analyst): update ticket_parser.py\n| |/  \n* |   1599272 merge: wt-security\n|\\ \\  \n| |/  \n|/|   \n| * 4a81d4e fix(security_auditor): update security_checks.py\n|/  \n* cead69f chore: base commit with 3 independent bugs",
+  "merged_pytest_exit_code": 0,
+  "merged_pytest_output": "...                                                                      [100%]\n3 passed in 0.02s",
+  "worker_reports": [
+    {
+      "contract_id": "m5-brief-security-01",
+      "worker_id": "security_auditor",
+      "branch": "wt-security",
+      "status": "completed",
+      "summary": "Added VM003:pickle detection alongside VM001:eval in security_checks.py.",
+      "changed_files": [
+        "security_checks.py"
+      ],
+      "evidence": [
+        "git diff --name-only main..wt-security -> ['security_checks.py']",
+        "commit 4a81d4e"
+      ],
+      "tokens_used": 420
+    },
+    {
+      "contract_id": "m5-brief-triage-02",
+      "worker_id": "triage_analyst",
+      "branch": "wt-triage",
+      "status": "completed",
+      "summary": "Constrained normalize_priority() output to P0/P1/P2/unknown in ticket_parser.py.",
+      "changed_files": [
+        "ticket_parser.py"
+      ],
+      "evidence": [
+        "git diff --name-only main..wt-triage -> ['ticket_parser.py']",
+        "commit 8f298a1"
+      ],
+      "tokens_used": 420
+    },
+    {
+      "contract_id": "m5-brief-formatter-03",
+      "worker_id": "patch_verifier",
+      "branch": "wt-formatter",
+      "status": "completed",
+      "summary": "Added deterministic Findings count header and bullet list in report_formatter.py.",
+      "changed_files": [
+        "report_formatter.py"
+      ],
+      "evidence": [
+        "git diff --name-only main..wt-formatter -> ['report_formatter.py']",
+        "commit 2df8602"
+      ],
+      "tokens_used": 420
+    }
+  ],
+  "secret_leak_count": 0
+}
