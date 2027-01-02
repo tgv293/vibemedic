@@ -216,3 +216,72 @@ def classify_failures(
         modes.add("fabricated_fact")
 
     return [m for m in FAILURE_TAXONOMY if m in modes]
+
+
+def _redact_strings_only(obj: Any) -> Any:
+    """Redact credentials in strings while keeping numeric fields intact."""
+    if isinstance(obj, str):
+        return redact_text(obj)
+    if isinstance(obj, dict):
+        return {k: _redact_strings_only(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_redact_strings_only(item) for item in obj]
+    return obj
+
+
+def _extract_task_id(run_id: str) -> str:
+    """Derive base task_id from run_id (e.g. 't1_readonly_investigate-t1')."""
+    if "-t" in run_id:
+        return run_id.rsplit("-t", 1)[0]
+    return run_id
+
+
+def export_traces_jsonl(
+    traces: list[dict[str, Any]],
+    path: Path,
+    *,
+    failure_class_by_run: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """Export traces as standard JSON Lines (1 complete JSON object per span)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fmap = failure_class_by_run or {}
+    lines: list[str] = []
+    leaks = 0
+
+    for trace in traces:
+        run_id = str(trace.get("run_id", ""))
+        trace_id = str(trace.get("trace_id", ""))
+        task_id = str(trace.get("task_id") or _extract_task_id(run_id))
+        failure_class = fmap.get(run_id, fmap.get(task_id, "none"))
+        spans = trace.get("spans") or []
+
+        for span in spans:
+            tokens_in = int(span.get("tokens_in", 0) or 0)
+            tokens_out = int(span.get("tokens_out", 0) or 0)
+            exit_reason = span.get("exit_reason")
+            stop_reason = span.get("stop_reason")
+            status = str(exit_reason or stop_reason or "ok")
+            row = _redact_strings_only(
+                {
+                    "trace_id": str(span.get("trace_id") or trace_id),
+                    "run_id": str(span.get("run_id") or run_id),
+                    "task_id": task_id,
+                    "step": int(span.get("turn", 0) or 0),
+                    "event_type": str(span.get("event_type", "")),
+                    "tool_name": span.get("tool_name"),
+                    "status": status,
+                    "tokens": tokens_in + tokens_out,
+                    "tokens_in": tokens_in,
+                    "tokens_out": tokens_out,
+                    "latency_ms": int(span.get("latency_ms", 0) or 0),
+                    "failure_class": failure_class,
+                    "args_redacted": str(span.get("args_redacted") or "{}"),
+                    "created_at": str(span.get("created_at") or _utc_now_iso()),
+                }
+            )
+            line = json.dumps(row, ensure_ascii=False)
+            leaks += _count_env_secret_leaks(line)
+            lines.append(line)
+
+    path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    return {"path": str(path), "line_count": len(lines), "secret_leak_count": leaks}

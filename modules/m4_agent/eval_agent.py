@@ -20,7 +20,10 @@ from modules.m4_agent.tracing import FAILURE_TAXONOMY, TraceSpan, classify_failu
 DATA_PATH = Path(__file__).resolve().parent / "data" / "agent_eval_tasks.json"
 
 FAILURE_REGRESSION_MAP: dict[str, str] = {
-    "loop_no_progress": "tests/test_m4_nh1_core.py::test_no_progress_repeat_and_oscillation_detector",
+    "loop_no_progress": (
+        "tests/test_m4_nh1_core.py::test_no_progress_repeat_and_oscillation_detector; "
+        "modules/m4_agent/eval_agent.py::t6_read_write_readback_regression"
+    ),
     "hallucinated_tool_or_arg": "tests/test_m3_t01_tools.py::test_update_issue_status_validation_and_idempotency",
     "fabricated_fact": "tests/test_m4_nh2_context_subagent.py::test_subagent_isolates_heavy_log_enforces_hooks_and_verifies_output",
     "wrong_tool": "tests/test_m3_eval.py::test_score_prediction_covers_correct_wrong_tool_bad_params_and_none",
@@ -217,3 +220,96 @@ def run_eval_suite(
         "failure_taxonomy_counts": {m: int(taxonomy_counter.get(m, 0)) for m in FAILURE_TAXONOMY},
         "tasks": task_summaries,
     }
+
+
+REGRESSION_EVAL_TASKS: list[dict[str, Any]] = [
+    {
+        "id": "t6_read_write_readback_regression",
+        "category": "regression",
+        "mode": "execute",
+        "host_confirmed": True,
+        "goal": (
+            "Read VM-101, update status to in_progress, then read back VM-101 to verify "
+            "without falsely triggering _detect_oscillation / no_progress."
+        ),
+        "expected_tools": ["get_issue", "update_issue_status"],
+        "expected_exit_reasons": ["natural_finish"],
+        "expected_vm101_status": "in_progress",
+    }
+]
+
+
+def run_regression_eval(k_trials: int = 3) -> dict[str, Any]:
+    """Run deterministic offline regression cases attached to A03 eval."""
+    from modules.m4_agent.loop import run_agent_loop
+    from modules.m4_agent.planner import create_initial_plan
+    from modules.m4_agent.schemas import LoopLimits, ModelTurnResult, PlanStep
+
+    def _regression_runner(
+        task: dict[str, Any], db_path: Path, trial_idx: int
+    ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        plan = create_initial_plan(
+            goal=task["goal"],
+            steps=[
+                PlanStep(
+                    step_id="s1",
+                    title="Update VM-101 status",
+                    done_when="VM-101 status updated to in_progress",
+                ),
+                PlanStep(
+                    step_id="s2",
+                    title="Read back VM-101",
+                    done_when="Read-back confirms VM-101 is in_progress",
+                ),
+            ],
+        )
+        seq = iter(
+            [
+                ModelTurnResult(
+                    stop_reason="tool_use",
+                    tool_calls=[
+                        {"name": "get_issue", "step_id": "s1", "args": {"issue_key": "VM-101"}}
+                    ],
+                ),
+                ModelTurnResult(
+                    stop_reason="tool_use",
+                    tool_calls=[
+                        {
+                            "name": "update_issue_status",
+                            "step_id": "s1",
+                            "args": {
+                                "issue_key": "VM-101",
+                                "new_status": "in_progress",
+                                "idempotency_key": f"reg-t6-trial-{trial_idx:02d}",
+                            },
+                        }
+                    ],
+                ),
+                ModelTurnResult(
+                    stop_reason="tool_use",
+                    tool_calls=[
+                        {"name": "get_issue", "step_id": "s2", "args": {"issue_key": "VM-101"}}
+                    ],
+                ),
+                ModelTurnResult(
+                    stop_reason="end_turn",
+                    text="VM-101 updated to in_progress and verified via read-back.",
+                ),
+            ]
+        )
+        res = run_agent_loop(
+            run_id=f"{task['id']}-t{trial_idx}",
+            goal=plan.goal,
+            plan=plan,
+            db_path=db_path,
+            mode="execute",
+            host_confirmed=True,
+            limits=LoopLimits(max_turns=6, repeat_limit=3),
+            model_fn=lambda _m, _t: next(seq),
+        )
+        spans = [
+            {"latency_ms": 0, "tool_name": "get_issue", "args_redacted": '{"issue_key": "VM-101"}'}
+        ]
+        return res, spans
+
+    return run_eval_suite(REGRESSION_EVAL_TASKS, _regression_runner, k_trials=k_trials)
